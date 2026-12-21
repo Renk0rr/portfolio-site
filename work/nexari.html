@@ -117,21 +117,9 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
   </div>
   <div class="foot">
    <a class="btn" href="https://www.behance.net/AnatoliiBorovets" target="_blank" rel="noopener">View on Behance<svg width="16" height="16" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-   <nav class="pn"><a href="/work/mira-estate"><span class="lab">Previous</span><b>MIRA Estate</b></a><a href="/work/nervo-patch"><span class="lab">Next</span><b>Nervō Patch</b></a></nav>
-   <div class="prog" aria-hidden="true"><i id="prog"></i></div>
   </div>
  </aside>
 
- <nav class="rail" aria-label="Sections" style="--n:8">
-  <button type="button" aria-label="Cover"><img src="/work/img/nexari/t00.jpg" alt="" width="44" height="54" loading="lazy"></button>
-  <button type="button" aria-label="Section 1"><img src="/work/img/nexari/t01.jpg" alt="" width="44" height="54" loading="lazy"></button>
-  <button type="button" aria-label="Section 2"><img src="/work/img/nexari/t02.jpg" alt="" width="44" height="54" loading="lazy"></button>
-  <button type="button" aria-label="Section 3"><img src="/work/img/nexari/t03.jpg" alt="" width="44" height="54" loading="lazy"></button>
-  <button type="button" aria-label="Section 4"><img src="/work/img/nexari/t04.jpg" alt="" width="44" height="54" loading="lazy"></button>
-  <button type="button" aria-label="Section 5"><img src="/work/img/nexari/t05.jpg" alt="" width="44" height="54" loading="lazy"></button>
-  <button type="button" aria-label="Section 6"><img src="/work/img/nexari/t06.jpg" alt="" width="44" height="54" loading="lazy"></button>
-  <button type="button" aria-label="Section 7"><img src="/work/img/nexari/t07.jpg" alt="" width="44" height="54" loading="lazy"></button>
- </nav>
 
  <section class="plates" aria-label="Nexari website">
   <figure class="plate cover"><img src="/covers/nexari.jpg" alt="Nexari cover" fetchpriority="high"><canvas class="veil" aria-hidden="true"></canvas></figure>
@@ -150,7 +138,6 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
  </section>
 </main>
 
-<footer><span>&copy; 2026 Anatolii Borovets</span><a href="mailto:tolirast@gmail.com">tolirast@gmail.com</a><a href="/lab/work3d.html">All work</a><a href="#top" id="btt">Back to top</a></footer>
 
 <script src="/lenis.min.js"></script>
 <script>
@@ -176,7 +163,6 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.qu
 {const ck=$('#clock'),fmt=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Prague',hour:'2-digit',minute:'2-digit',hour12:true}),t=()=>ck.textContent='CET '+fmt.format(new Date());t();setInterval(t,20000)}
 let lenis=null;if(!RM&&window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 const go=y=>lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'});
-$('#btt').addEventListener('click',e=>{e.preventDefault();go(0)});
 
 // pictures assemble out of warm grain as they arrive
 function reveal(cv,el,dur){if(!cv)return;const v=NoiseVeil(cv,{scale:3});const r=el.getBoundingClientRect();v.size(r.width,r.height);v.draw(0);
@@ -185,16 +171,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 $$('.plate').forEach(p=>io.observe(p));
 
 // the story follows the pictures: the task while you look at the top, approach in the middle, result near the end
-const plates=$$('.plate'),thumbs=$$('.rail button'),tabs=$$('.tabs button'),says=$$('.say p'),prog=$('#prog'),box=$('.plates');
+const plates=$$('.plate'),tabs=$$('.tabs button'),says=$$('.say p'),box=$('.plates');
 let tab=0,hold=0;
 function setTab(i){if(i===tab)return;tab=i;tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));says.forEach((p,k)=>p.classList.toggle('on',k===i))}
 const top0=()=>parseFloat(getComputedStyle(box).paddingTop);
 function plateY(i){return plates[i].getBoundingClientRect().top+scrollY-top0()}
 tabs.forEach((b,i)=>b.addEventListener('click',()=>{setTab(i);hold=performance.now()+1600;if(innerWidth>=1024){const n=plates.length,k=[0,Math.round(n*.38),Math.round(n*.72)][i];go(plateY(Math.min(k,n-1)))}}));
-thumbs.forEach((b,i)=>b.addEventListener('click',()=>go(plateY(i))));
 function onScroll(){const r=box.getBoundingClientRect(),span=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)));
- prog.style.transform=`scaleX(${p})`;
- let a=0;const mid=innerHeight*.45;plates.forEach((pl,k)=>{if(pl.getBoundingClientRect().top<mid)a=k});thumbs.forEach((b,k)=>b.classList.toggle('on',k===a));
  if(performance.now()>hold&&innerWidth>=1024)setTab(p<.34?0:p<.68?1:2)}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 }
