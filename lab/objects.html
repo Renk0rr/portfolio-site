@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Case objects, lab</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../fonts/ppneuemontreal-book.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url(../fonts/ppneuemontreal-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--f:"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif;--gut:clamp(16px,2.083vw,40px);--line:#3a3943;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden}
+body{font:400 15px/1.3 var(--f);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;top:var(--gut);left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;z-index:2}
+.top b{font-weight:400}.top small{display:block;color:rgba(255,255,255,.45);font-size:13px;margin-top:6px;max-width:34em}
+.seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button{all:unset;cursor:pointer;height:38px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border:1px solid var(--line);border-radius:5px;color:rgba(255,255,255,.75);font-size:14px;transition:border-color .25s,color .25s,background .25s}
+button:hover{border-color:#6b6a75;color:#fff}
+button[aria-pressed=true]{border-color:#e8c896;color:#e8c896;background:rgba(232,200,150,.08)}
+button em{font-style:normal;color:rgba(255,255,255,.35);font-variant-numeric:tabular-nums}
+button[aria-pressed=true] em{color:#e8c896}
+.bar{position:fixed;left:50%;bottom:var(--gut);transform:translateX(-50%);display:flex;gap:6px;z-index:2;flex-wrap:wrap;justify-content:center;width:calc(100% - 2*var(--gut))}
+.desc{position:fixed;left:var(--gut);bottom:calc(var(--gut) + 56px);max-width:360px;z-index:2;color:rgba(255,255,255,.62);font-size:14px;transition:opacity .3s}
+.desc b{display:block;color:#fff;font-weight:400;font-size:20px;letter-spacing:-.03em;margin-bottom:6px}
+.knob{position:fixed;right:var(--gut);bottom:calc(var(--gut) + 56px);z-index:2;display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.5)}
+input[type=range]{accent-color:#e8c896;width:140px}
+.hint{position:fixed;left:50%;top:50%;transform:translate(-50%,calc(-50% + 34vh));font-size:13px;color:rgba(255,255,255,.35);pointer-events:none;z-index:2;transition:opacity .4s}
+@media (max-width:820px){.desc,.knob{display:none}.top small{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="top">
+ <div><b>Case objects</b>, lab<small>One case in the centre. Move the mouse to turn it, hover it to open the signal. Switch the variants below, keys 1 to 5 work too.</small></div>
+ <div class="seg" id="cases"></div>
+</div>
+<div class="desc" id="desc"></div>
+<label class="knob">Grain <input type="range" id="grain" min="0" max="1" step="0.01" value="0.45"></label>
+<div class="hint" id="hint">Hover the object</div>
+<div class="bar" id="bar"></div>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './addons/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './addons/RoundedBoxGeometry.js';
+const $=id=>document.getElementById(id);
+const CASES=[{n:'FIRN',img:'../covers/firn.jpg'},{n:'After Dark',img:'../covers/afterdark.jpg'},{n:'Nexari',img:'../covers/nexari.jpg'}];
+const VAR=[
+ {n:'Grain form',d:'A slow form of golden grains, like the manifesto sphere. Hover and the grains flow out and unfold into the case.'},
+ {n:'Crystal',d:'A faceted shard of frosted glass with the case inside it, a swarm of grains around. Hover and it turns its clean face to you.'},
+ {n:'Resin block',d:'A thick clear block with the case printed inside and gold dust hanging in it, like a paperweight. Physical, quiet, art directed.'},
+ {n:'Case object',d:'Each case gets its own object, here a desert stone for FIRN. Hover and grains peel off it and build the case next to it.'},
+ {n:'Crystal to grains',d:'The shard from 2, but on hover it breaks into grains that assemble into the case. Leave and it grows back.'}];
+let vi=0,ci=0;
+$('bar').innerHTML=VAR.map((v,i)=>`<button data-v="${i}"><em>${i+1}</em>${v.n}</button>`).join('');
+$('cases').innerHTML=CASES.map((c,i)=>`<button data-c="${i}">${c.n}</button>`).join('');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- renderer, light, environment */
+const cv=$('c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.setClearColor(0,1);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.05,60);cam.position.set(0,0,6);
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+const key=new THREE.DirectionalLight(0xffe2bd,2.2);key.position.set(3,2.5,4);scene.add(key);
+const rim=new THREE.DirectionalLight(0xe8c896,1.6);rim.position.set(-4,1,-3);scene.add(rim);
+scene.add(new THREE.AmbientLight(0x2a2420,.6));
+let dpr=1;function size(){dpr=Math.min(1.75,devicePixelRatio||1);R.setPixelRatio(dpr);R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const loader=new THREE.TextureLoader();
+const tex=CASES.map(c=>{const t=loader.load(c.img,()=>{fillColors();});t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t});
+// colour samples of each cover, so grains can carry the case's palette
+const samples=CASES.map(()=>null);
+function sampleImg(i){const im=tex[i].image;if(!im||!im.width)return null;if(samples[i])return samples[i];const c=document.createElement('canvas');c.width=240;c.height=160;const x=c.getContext('2d');x.drawImage(im,0,0,240,160);return samples[i]=x.getImageData(0,0,240,160).data}
+
+/* ---------- shared bits */
+const GOLD=new THREE.Color(0xe8c896);
+const PCG=`uvec3 pc(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+float hp(vec2 p,float s){return float(pc(uvec3(uvec2(p),uint(s))).x)/4294967295.;}`;
+// golden dust around everything: warm, not white
+const dust=(()=>{const N=9000,p=new Float32Array(N*3),r=new Float32Array(N*4);
+ for(let i=0;i<N;i++){p.set([(Math.random()-.5)*14,(Math.random()-.5)*8,(Math.random()-.5)*10-1],i*3);r.set([Math.random(),Math.random(),Math.random(),Math.random()],i*4)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('rn',new THREE.BufferAttribute(r,4));
+ const m=new THREE.ShaderMaterial({uniforms:{time:{value:0},dpr:{value:1}},transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+  vertexShader:`attribute vec4 rn;uniform float time,dpr;varying float vA;varying float vT;void main(){vec3 p=position+vec3(sin(time*.12+rn.x*40.),cos(time*.09+rn.y*40.),sin(time*.07+rn.z*40.))*.12;
+   vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float z=-mv.z,coc=abs(z-6.);
+   gl_PointSize=min(dpr*(1.3+rn.w*2.2+coc*1.1)*(5./z),dpr*22.);vA=(.16+rn.z*.4)/(1.+coc*coc*.18);vT=rn.w;}`,
+  fragmentShader:`varying float vA;varying float vT;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;if(r>1.)discard;float a=vA*exp(-r*2.2);
+   vec3 c=mix(vec3(.91,.78,.59),vec3(.78,.58,.36),vT);gl_FragColor=vec4(c*a,a);}`});
+ const pts=new THREE.Points(g,m);pts.frustumCulled=false;scene.add(pts);return m})();
+// film grain over the frame
+const grainM=new THREE.ShaderMaterial({uniforms:{amt:{value:.45},time:{value:0},res:{value:new THREE.Vector2(1,1)}},transparent:true,depthTest:false,depthWrite:false,
+ blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,
+ vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`uniform float amt,time;uniform vec2 res;${PCG}
+ void main(){float t=floor(time*24.);float g=hp(gl_FragCoord.xy,t+1.);g=g*g*g;
+  float band=step(.994,hp(vec2(floor(gl_FragCoord.y/3.),0.),t));
+  float v=(g*.32+band*.05)*amt;gl_FragColor=vec4(vec3(.91,.78,.59)*v,1.);}`});
+const grainQ=new THREE.Mesh(new THREE.PlaneGeometry(2,2),grainM);grainQ.frustumCulled=false;grainQ.renderOrder=999;scene.add(grainQ);
+$('grain').addEventListener('input',e=>grainM.uniforms.amt.value=+e.target.value);
+
+/* ---------- grain morph: points that live on a form and unfold into the case */
+const PW=2.4,PH=1.6,GX=230,GY=153,GN=GX*GY;
+function makeMorph(){
+ const form=new Float32Array(GN*3),plane=new Float32Array(GN*3),uv=new Float32Array(GN*2),rn=new Float32Array(GN*4),col=new Float32Array(GN*3);
+ for(let y=0,i=0;y<GY;y++)for(let x=0;x<GX;x++,i++){const u=(x+.5+(Math.random()-.5)*.7)/GX,v=(y+.5+(Math.random()-.5)*.7)/GY;uv.set([u,1-v],i*2);plane.set([(u-.5)*PW,(.5-v)*PH,0],i*3);rn.set([Math.random(),Math.random(),Math.random(),Math.random()],i*4)}
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.BufferAttribute(form,3));g.setAttribute('aPlane',new THREE.BufferAttribute(plane,3));g.setAttribute('aUv',new THREE.BufferAttribute(uv,2));g.setAttribute('rn',new THREE.BufferAttribute(rn,4));g.setAttribute('col',new THREE.BufferAttribute(col,3));
+ const m=new THREE.ShaderMaterial({uniforms:{open:{value:0},time:{value:0},dpr:{value:1},map:{value:null},spin:{value:1},off:{value:new THREE.Vector3()},px:{value:0},fs:{value:1}},transparent:true,depthWrite:false,
+  blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+  vertexShader:`attribute vec3 aPlane,col;attribute vec2 aUv;attribute vec4 rn;uniform float open,time,dpr,spin,px,fs;uniform vec3 off;uniform sampler2D map;varying vec3 vC;varying float vA;
+  vec3 ry(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
+  void main(){
+   float d=rn.x*.45,e=smoothstep(d,d+.55,open);
+   vec3 f=ry(position*fs,time*.18*spin);
+   f+=vec3(sin(time*.6+rn.w*30.),cos(time*.5+rn.y*30.),sin(time*.4+rn.z*30.))*.012;
+   vec3 pl=aPlane+off;
+   float fly=sin(e*3.14159);
+   vec3 p=mix(f,pl,e)+vec3((rn.y-.5)*1.4,(rn.z-.5)*.5,(rn.w-.5)*1.)*fly*.55;
+   vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float z=-mv.z;
+   vec3 img=texture2D(map,aUv).rgb;
+   vec3 gold=mix(vec3(.91,.78,.59),vec3(.75,.55,.33),rn.z)*(.75+.5*rn.w);
+   vC=mix(gold,img,e);
+   float sz=mix(2.2+rn.w*1.6,px,e);
+   gl_PointSize=dpr*sz*(6./z)*(1.+fly*1.2);
+   vA=mix(.75,1.,e)*(1.-fly*.35);
+  }`,
+  fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;if(r>1.)discard;float a=vA*(r<.55?1.:exp(-(r-.55)*5.));gl_FragColor=vec4(vC*a,a);}`});
+ const p=new THREE.Points(g,m);p.frustumCulled=false;
+ return {p,m,form};
+}
+function fillColors(){}
+// distributions for the forms
+function fib(n,i,r){const y=1-(i+.5)/n*2,rad=Math.sqrt(1-y*y),t=i*2.399963;return [Math.cos(t)*rad*r,y*r,Math.sin(t)*rad*r]}
+function formSphere(a){for(let i=0;i<GN;i++){const k=Math.random()<.85,r=k?1.05+(Math.random()-.5)*.03:.4+Math.random()*.62;const q=fib(GN,i,r);a.set(q,i*3)}}
+function formTorus(a){for(let i=0;i<GN;i++){const u=Math.random()*6.283,v=Math.random()*6.283,R=.9,r=.32+(Math.random()-.5)*.03;a.set([(R+r*Math.cos(v))*Math.cos(u),r*Math.sin(v)*1.0,(R+r*Math.cos(v))*Math.sin(u)],i*3)}}
+function formKnot(a){for(let i=0;i<GN;i++){const t=Math.random()*6.283,p=2,q=3,rr=.75+.28*Math.cos(q*t);const c=[rr*Math.cos(p*t),rr*Math.sin(p*t),-.28*Math.sin(q*t)];const s=.13*Math.sqrt(Math.random()),ang=Math.random()*6.283;a.set([c[0]+Math.cos(ang)*s,c[1]+Math.sin(ang)*s,c[2]+Math.cos(ang*1.7)*s],i*3)}}
+// sample points on a mesh surface
+function sampleSurface(geo,a,scale=1){const g=geo.index?geo.toNonIndexed():geo,P=g.attributes.position,T=P.count/3,areas=new Float32Array(T);let tot=0;const A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),t1=new THREE.Vector3(),t2=new THREE.Vector3();
+ for(let t=0;t<T;t++){A.fromBufferAttribute(P,t*3);B.fromBufferAttribute(P,t*3+1);C.fromBufferAttribute(P,t*3+2);tot+=t1.subVectors(B,A).cross(t2.subVectors(C,A)).length()/2;areas[t]=tot}
+ for(let i=0;i<GN;i++){const r=Math.random()*tot;let lo=0,hi=T-1;while(lo<hi){const m=(lo+hi)>>1;if(areas[m]<r)lo=m+1;else hi=m}
+  A.fromBufferAttribute(P,lo*3);B.fromBufferAttribute(P,lo*3+1);C.fromBufferAttribute(P,lo*3+2);let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v}
+  const x=A.x+(B.x-A.x)*u+(C.x-A.x)*v,y=A.y+(B.y-A.y)*u+(C.y-A.y)*v,z=A.z+(B.z-A.z)*u+(C.z-A.z)*v;a.set([x*scale,y*scale,z*scale],i*3)}}
+
+/* ---------- the five variants */
+const root=new THREE.Group();scene.add(root);
+const V=[];
+// 1. grain form (shape changes with the case)
+{const g=new THREE.Group(),M=makeMorph();g.add(M.p);
+ const forms=[formSphere,formTorus,formKnot];
+ V.push({g,M,setCase(i){forms[i](M.form);M.p.geometry.attributes.position.needsUpdate=true;M.m.uniforms.map.value=tex[i]},
+  update(o,t){M.m.uniforms.open.value=o;M.m.uniforms.time.value=t;M.m.uniforms.dpr.value=dpr;M.m.uniforms.px.value=2.35}});}
+// glass material for 2, 3, 5
+const glass=()=>new THREE.MeshPhysicalMaterial({color:0xf3e6d4,metalness:0,roughness:.16,transmission:1,thickness:1.1,ior:1.45,attenuationColor:new THREE.Color(0xe8c896),attenuationDistance:3.5,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:1.2,specularIntensity:1});
+function crystalGeo(){const g=new THREE.IcosahedronGeometry(1.25,0);const p=g.attributes.position;for(let i=0;i<p.count;i++){p.setXYZ(i,p.getX(i)*1.18,p.getY(i)*.92,p.getZ(i)*.62)}g.computeVertexNormals();return g}
+function swarm(n,r0,r1,flat){const p=new Float32Array(n*3),rn=new Float32Array(n*4);for(let i=0;i<n;i++){rn.set([Math.random(),Math.random(),Math.random(),Math.random()],i*4)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('rn',new THREE.BufferAttribute(rn,4));
+ const m=new THREE.ShaderMaterial({uniforms:{time:{value:0},dpr:{value:1},r0:{value:r0},r1:{value:r1},fl:{value:flat},open:{value:0}},transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+  vertexShader:`attribute vec4 rn;uniform float time,dpr,r0,r1,fl,open;varying float vA;varying float vT;void main(){float a=rn.x*6.283+time*(.12+rn.y*.25)*(rn.z>.5?1.:-1.);float r=mix(r0,r1,rn.y)*(1.+open*.15);
+   vec3 p=vec3(cos(a)*r,(rn.w-.5)*fl+sin(a*2.+rn.z*6.)*.08,sin(a)*r*.75);vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float z=-mv.z;
+   gl_PointSize=dpr*(1.4+rn.w*2.4)*(6./z);vA=.55+.45*rn.z;vT=rn.w;}`,
+  fragmentShader:`varying float vA;varying float vT;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;if(r>1.)discard;float a=vA*exp(-r*2.);gl_FragColor=vec4(mix(vec3(.95,.82,.62),vec3(.8,.6,.38),vT)*a,a);}`});
+ const pts=new THREE.Points(g,m);pts.frustumCulled=false;return {pts,m}}
+// 2. crystal with the case inside
+{const g=new THREE.Group(),inner=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1),new THREE.MeshBasicMaterial({map:tex[0],toneMapped:false}));
+ const cr=new THREE.Mesh(crystalGeo(),glass());g.add(inner,cr);const S=swarm(2600,1.55,2.3,.9);g.add(S.pts);
+ V.push({g,setCase(i){inner.material.map=tex[i];inner.material.needsUpdate=true},
+  update(o,t){cr.rotation.y=(1-o)*(t*.25%6.283)+o*0;cr.rotation.x=(1-o)*Math.sin(t*.3)*.3;cr.scale.setScalar(1+o*.06);inner.scale.setScalar(.9+o*.1);S.m.uniforms.time.value=t;S.m.uniforms.dpr.value=dpr;S.m.uniforms.open.value=o}});}
+// 3. resin block with dust inside
+{const g=new THREE.Group(),inner=new THREE.Mesh(new THREE.PlaneGeometry(2.05,1.37),new THREE.MeshBasicMaterial({map:tex[0],toneMapped:false}));
+ const bm=glass();bm.roughness=.05;bm.thickness=.6;bm.attenuationDistance=6;
+ const blk=new THREE.Mesh(new RoundedBoxGeometry(2.5,1.75,.6,6,.09),bm);g.add(inner,blk);
+ const n=1800,p=new Float32Array(n*3);for(let i=0;i<n;i++)p.set([(Math.random()-.5)*2.35,(Math.random()-.5)*1.6,(Math.random()-.5)*.5],i*3);
+ const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(p,3));
+ const dm=new THREE.PointsMaterial({color:0xe8c896,size:.012,sizeAttenuation:true,transparent:true,opacity:.85,depthWrite:false});g.add(new THREE.Points(dg,dm));
+ V.push({g,setCase(i){inner.material.map=tex[i];inner.material.needsUpdate=true},
+  update(o,t){g.rotation.y+=0;g.position.y=Math.sin(t*.6)*.04;dm.opacity=.85-o*.35}});}
+// 4. a case object (desert stone for FIRN) that grains peel off to build the case beside it
+{const g=new THREE.Group();const sg=new THREE.IcosahedronGeometry(.95,6),pp=sg.attributes.position,v=new THREE.Vector3();
+ for(let i=0;i<pp.count;i++){v.fromBufferAttribute(pp,i);const n=v.clone().normalize();const d=.08*Math.sin(n.x*4.1+n.y*2.3)+.05*Math.sin(n.y*7.3+n.z*3.1)+.03*Math.sin(n.z*13.+n.x*9.)+.015*Math.sin(n.x*29.+n.y*31.);v.copy(n).multiplyScalar(.95+d);v.y*=.78;v.x*=1.12;pp.setXYZ(i,v.x,v.y,v.z)}
+ sg.computeVertexNormals();
+ const stone=new THREE.Mesh(sg,new THREE.MeshStandardMaterial({color:0xb08e6c,roughness:.92,metalness:0,envMapIntensity:.6}));g.add(stone);
+ const M=makeMorph();g.add(M.p);sampleSurface(sg,M.form,1.01);M.p.geometry.attributes.position.needsUpdate=true;M.m.uniforms.spin.value=0;
+ V.push({g,M,setCase(i){M.m.uniforms.map.value=tex[i]},
+  update(o,t){const e=o*o*(3-2*o);stone.rotation.y=t*.18;g.position.x=-1.2*e;stone.scale.setScalar(1-e*.3);
+   const u=M.m.uniforms;u.fs.value=1-e*.3;u.spin.value=1;u.time.value=t;u.off.value.set(1.95,0,.2);u.open.value=o;u.dpr.value=dpr;u.px.value=2.2}});}
+// 5. crystal that breaks into grains and builds the case
+{const g=new THREE.Group(),geo=crystalGeo(),cr=new THREE.Mesh(geo,glass());cr.material.transparent=true;g.add(cr);
+ const M=makeMorph();g.add(M.p);sampleSurface(geo,M.form,1);M.p.geometry.attributes.position.needsUpdate=true;M.m.uniforms.spin.value=0;const S=swarm(1600,1.6,2.3,.8);g.add(S.pts);
+ V.push({g,M,setCase(i){M.m.uniforms.map.value=tex[i]},
+  update(o,t){const rot=t*.25;cr.rotation.set(Math.sin(t*.3)*.3,rot,0);M.p.rotation.copy(cr.rotation);M.p.rotation.y=rot*(1-o);M.p.rotation.x=cr.rotation.x*(1-o);
+   const k=Math.min(1,o*2.2);cr.material.opacity=1-k;cr.visible=k<.99;cr.scale.setScalar(1+k*.15);
+   M.m.uniforms.open.value=o;M.m.uniforms.time.value=0;M.m.uniforms.dpr.value=dpr;M.m.uniforms.px.value=2.35;
+   // grains only show once the glass starts to break
+   M.p.visible=o>.02;S.m.uniforms.time.value=t;S.m.uniforms.dpr.value=dpr}});}
+V.forEach(v=>{v.g.visible=false;root.add(v.g)});
+
+/* ---------- switching, input, loop */
+function setV(i){vi=i;V.forEach((v,k)=>v.g.visible=k===i);V[i].setCase(ci);[...$('bar').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('desc').innerHTML=`<b>${i+1}. ${VAR[i].n}</b>${VAR[i].d}`;open=0}
+function setC(i){ci=i;V.forEach(v=>v.setCase(i));[...$('cases').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+$('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(+b.dataset.v)});
+$('cases').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setC(+b.dataset.c)});
+addEventListener('keydown',e=>{const n=+e.key;if(n>=1&&n<=5)setV(n-1)});
+let mx=0,my=0,sx=0,sy=0,open=0,inside=false;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=-(e.clientY/innerHeight*2-1)});
+addEventListener('pointerleave',()=>{mx=0;my=0});
+setC(0);setV(0);
+const T0=performance.now();
+R.setAnimationLoop(now=>{
+ const t=RM?0:(now-T0)/1000;
+ sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+ inside=Math.hypot(mx*(innerWidth/innerHeight)*.6,my)<.55;
+ open+=((inside?1:0)-open)*.045;
+ $('hint').style.opacity=open>.1?0:1;
+ root.rotation.y=sx*.55;root.rotation.x=-sy*.32;
+ cam.position.x=sx*.25;cam.position.y=sy*.15;cam.lookAt(0,0,0);
+ V[vi].update(open,t);
+ dust.uniforms.time.value=t;dust.uniforms.dpr.value=dpr;
+ grainM.uniforms.time.value=t;grainM.uniforms.res.value.set(cv.width,cv.height);
+ R.render(scene,cam);
+});
+</script>
+</body>
+</html>
