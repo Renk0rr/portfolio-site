@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FIRN, case by Anatolii Borovets</title>
+<meta name="description" content="Desert residences in Marfa, sold as a feeling of distance, not as square metres.">
+<meta property="og:title" content="FIRN, case by Anatolii Borovets">
+<meta property="og:description" content="Desert residences in Marfa, sold as a feeling of distance, not as square metres.">
+<meta property="og:image" content="https://anatoliiborovets.com/covers/firn.jpg">
+<meta property="og:url" content="https://anatoliiborovets.com/work/firn">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/fonts/ppneuemontreal-book.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(/fonts/ppneuemontreal-book.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url(/fonts/ppneuemontreal-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--f:"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif;--gut:clamp(16px,2.083vw,40px);--cg:clamp(10px,1.0417vw,20px);--line:#3a3943;--gold:#e8c896;--top:calc(var(--gut) + 44px + clamp(28px,3.2vw,60px));color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:#000;color:#fff}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:400 clamp(15px,.94vw,18px)/1.38 var(--f);letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer}
+header{position:fixed;z-index:15;top:calc(var(--gut) + env(safe-area-inset-top,0px));left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;align-items:center;white-space:nowrap;font-size:clamp(14px,.94vw,18px);mix-blend-mode:difference}
+header a{color:#fff;text-decoration:none}header a:hover{color:var(--gold)}
+.hl{display:flex;justify-content:space-between;align-items:center;width:39.9%}.links{display:flex;gap:19px;align-items:center}.links .pair{display:flex;justify-content:space-between;width:136px}
+.meta{display:flex;gap:44px}.dim{color:rgba(255,255,255,.45)}
+.hr{display:flex;justify-content:space-between;align-items:center;width:max(32.6%,max-content);gap:clamp(32px,7vw,136px)}.soc{display:flex;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:5px;text-decoration:none;white-space:nowrap;transition:border-color .3s,color .3s}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+@media (max-width:1320px){.meta,.soc{display:none}.hl,.hr{width:auto}}
+.lab{font-size:13px;letter-spacing:0;color:rgba(255,255,255,.45)}
+
+/* the case: the story stays on the left, the pictures move on the right, a strip of thumbnails between them */
+.case{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cg);padding:0 var(--gut)}
+.panel{grid-column:1/5;position:sticky;top:0;height:100svh;padding:var(--top) 0 var(--gut);display:flex;flex-direction:column}
+.back{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px}
+.back svg{transition:transform .4s}.back:hover{color:var(--gold)}.back:hover svg{transform:translateX(-4px)}
+.id{margin-top:clamp(24px,3.4vh,48px)}
+.id h1{margin:10px 0 0;font:400 clamp(40px,4.1vw,82px)/.94 var(--f);letter-spacing:-.05em;text-wrap:balance}
+.id .lead{margin:clamp(14px,2vh,22px) 0 0;color:rgba(255,255,255,.62);max-width:30em;text-wrap:pretty}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px var(--cg);margin-top:clamp(20px,3.2vh,40px)}
+.facts p{margin:4px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.tags span{font-size:12px;letter-spacing:0;padding:4px 8px;border:1px solid var(--line);border-radius:5px;color:rgba(255,255,255,.75)}
+.story{margin-top:auto;padding-top:clamp(20px,3vh,40px)}
+.tabs{display:flex;gap:clamp(16px,1.6vw,30px);font-size:14px}
+.tabs button{position:relative;padding:0 0 9px;color:rgba(255,255,255,.4);transition:color .3s}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.tabs button[aria-selected=true]{color:#fff}.tabs button[aria-selected=true]::after{transform:none}
+.tabs button:hover{color:#fff}
+.say{position:relative;margin-top:16px;min-height:7.2em}
+.say p{position:absolute;inset:0 0 auto;margin:0;font-size:clamp(16px,1.05vw,20px);line-height:1.34;text-wrap:pretty;opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity .55s,filter .55s,transform .55s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+.say p.on{opacity:1;filter:none;transform:none;pointer-events:auto}
+.foot{margin-top:clamp(20px,3vh,36px)}
+.pn{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(16px,2.4vh,28px);padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.pn a{text-decoration:none;display:flex;flex-direction:column;gap:2px}.pn a:last-child{text-align:right}.pn a:hover b{color:var(--gold)}
+.pn b{font-weight:400;transition:color .3s}
+.prog{height:1px;margin-top:14px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@media (max-height:820px) and (min-width:1024px){.id .lead{display:none}.facts{margin-top:18px}.say{min-height:6.2em}}
+@media (max-height:700px) and (min-width:1024px){.facts{display:none}}
+
+.rail{grid-column:5/6;position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px}
+.rail button{width:min(44px,calc((100svh - 2*var(--top)) / var(--n) * .82));aspect-ratio:44/54;border-radius:3px;overflow:hidden;opacity:.3;outline:1px solid transparent;outline-offset:2px;transition:opacity .35s,outline-color .35s}
+.rail button:hover{opacity:.75}.rail button.on{opacity:1;outline-color:var(--gold)}
+.rail img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+
+.plates{grid-column:6/13;padding:var(--top) 0 var(--gut);display:flex;flex-direction:column;gap:var(--cg)}
+.plate{position:relative;margin:0;border-radius:5px;overflow:hidden;background:#0b0b0b;line-height:0}
+.plate img{display:block;width:100%;height:auto}
+.plate.cover{aspect-ratio:16/10}.plate.cover img{height:100%;object-fit:cover}
+.plate .veil{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.next{position:relative;display:block;height:min(70svh,680px);margin-top:calc(var(--cg)*3);border-radius:5px;overflow:hidden;text-decoration:none;line-height:1.38}
+.next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.9);transform:scale(1.03);transition:filter .8s,transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.next:hover img{filter:brightness(.7);transform:none}
+.next .in{position:absolute;left:clamp(16px,1.6vw,28px);right:clamp(16px,1.6vw,28px);bottom:clamp(16px,1.6vw,28px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.next h2{margin:8px 0 0;font:400 clamp(40px,4.6vw,92px)/.92 var(--f);letter-spacing:-.05em}
+.next svg{flex:none;width:clamp(32px,3vw,56px);height:auto;transition:transform .5s}.next:hover svg{transform:translate(4px,-4px)}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);margin:0 var(--gut);padding-left:0;padding-right:0;font-size:14px;color:rgba(255,255,255,.5)}
+footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
+
+@media (max-width:640px){header .links>a,header .links .pair a:nth-child(2){display:none}.links .pair{width:auto}}
+@media (max-width:1023px){
+ .panel{grid-column:1/13;position:relative;height:auto;padding-top:calc(var(--top) + 8px)}
+ .rail{display:none}
+ .story{margin-top:32px}.say{min-height:0}.say p{position:static;display:none}.say p.on{display:block}
+ .plates{grid-column:1/13;padding-top:28px}
+}
+@media (prefers-reduced-motion:reduce){.say p,.tabs button::after{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hl"><nav class="links"><div class="pair"><a href="/" data-noise>Home</a><a href="/work" data-noise>Work</a></div><a href="/#services">Services</a></nav>
+  <div class="meta"><span>Prague, <span class="dim">Milano</span></span><span id="clock">CET 00:00 PM</span></div></div>
+ <div class="hr"><nav class="soc"><a href="https://www.instagram.com/anatolii_borovets/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/AnatoliiBorovets" target="_blank" rel="noopener">Behance</a></nav>
+  <a class="btn" href="/#contact">Start a project<svg width="18" height="18" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</header>
+
+<main class="case" id="top">
+ <aside class="panel">
+  <a class="back" href="/work" data-noise><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8l4.5-4.5M3 8l4.5 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>All work</a>
+  <div class="id">
+   <span class="lab">(Case 01/07)</span>
+   <h1>FIRN</h1>
+   <p class="lead">Desert residences in Marfa, sold as a feeling of distance, not as square metres.</p>
+  </div>
+  <div class="facts">
+   <div><span class="lab">Industry</span><p>Real estate</p></div>
+   <div><span class="lab">Role</span><p>Art direction, web design</p></div>
+   <div><span class="lab">Year</span><p>2026</p></div>
+   <div><span class="lab">Scope</span><div class="tags"><span>Website</span><span>Art direction</span><span>Motion</span><span>Poster kit</span></div></div>
+  </div>
+  <div class="story">
+   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-i="0">The task</button><button role="tab" aria-selected="false" data-i="1">Approach</button><button role="tab" aria-selected="false" data-i="2">Result</button></div>
+   <div class="say"><p class="on">Luxury real estate online is loud: stock renders, countdowns, pop-ups. FIRN builds five homes a year in the high desert of Marfa, Texas, and sells them slowly. A standard property site would contradict everything the brand stands for.</p><p>A site that behaves like the houses: low, quiet, made of few materials. Two tones of concrete, one typeface, a lot of empty space and slow horizontal motion, like light moving across a wall. Each section answers one buyer question: why here, who builds, what it is like to live there.</p><p>A home page, a residence explorer with filters, a full residence page with plans and specs, an about page and mobile screens, plus the FIRN mark, posters and social covers.</p></div>
+  </div>
+  <div class="foot">
+   <a class="btn" href="" target="_blank" rel="noopener" hidden>View on Behance<svg width="16" height="16" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+ </aside>
+
+
+ <section class="plates" aria-label="FIRN website">
+  <figure class="plate cover"><img src="/covers/firn.jpg" alt="FIRN cover" fetchpriority="high"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="plate"><img src="/work/img/firn/01.jpg" width="1920" height="3685" alt="FIRN website, section 1" loading="eager" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="plate"><img src="/work/img/firn/02.jpg" width="1920" height="1688" alt="FIRN website, section 2" loading="eager" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="plate"><img src="/work/img/firn/03.jpg" width="1920" height="1464" alt="FIRN website, section 3" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="plate"><img src="/work/img/firn/04.jpg" width="1920" height="7716" alt="FIRN website, section 4" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="plate"><img src="/work/img/firn/05.jpg" width="1920" height="2970" alt="FIRN website, section 5" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="plate"><img src="/work/img/firn/06.jpg" width="1920" height="1198" alt="FIRN website, section 6" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="plate"><img src="/work/img/firn/07.jpg" width="1920" height="919" alt="FIRN website, section 7" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="plate"><img src="/work/img/firn/08.jpg" width="1920" height="1718" alt="FIRN website, section 8" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="plate"><img src="/work/img/firn/09.jpg" width="1920" height="1080" alt="FIRN website, section 9" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="plate"><img src="/work/img/firn/10.jpg" width="1920" height="1130" alt="FIRN website, section 10" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <a class="next" href="/work/after-dark" data-noise>
+   <img src="/covers/afterdark.jpg" alt="" loading="lazy">
+   <div class="in"><div><span class="lab">(Next case) Sport &amp; community</span><h2>After Dark</h2></div>
+    <svg viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </a>
+ </section>
+</main>
+
+
+<script src="/lenis.min.js"></script>
+<script>
+window.NoiseVeil=function(cv,o){o=o||{};const S=o.scale||2,W0=o.w,H0=o.h;let W=1,H=1,ctx=cv.getContext('2d'),img,u32,thr,last=-1;
+ const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,h=(a,b)=>{const t=Math.sin(a*127.1+b*311.7)*43758.5453;return t-Math.floor(t)};
+  const sx=xf*xf*(3-2*xf),sy=yf*yf*(3-2*yf);return (h(xi,yi)*(1-sx)+h(xi+1,yi)*sx)*(1-sy)+(h(xi,yi+1)*(1-sx)+h(xi+1,yi+1)*sx)*sy};
+ const bg=o.bg||[0,0,0],dir=o.dir||0;
+ function size(w,h){W=Math.max(2,Math.round(w/S));H=Math.max(2,Math.round(h/S));if(cv.width===W&&cv.height===H&&thr)return;cv.width=W;cv.height=H;
+  img=ctx.createImageData(W,H);u32=new Uint32Array(img.data.buffer);const sc=o.blob||22/S,key=W+'x'+H+'|'+sc+'|'+dir,C=NoiseVeil.cache||(NoiseVeil.cache={});if(C[key]){thr=C[key];last=-1;return}thr=C[key]=new Float32Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let t=.45*Math.random()+.55*vn(x/sc,y/sc);if(dir)t=t*.6+.4*(dir>0?y/H:1-y/H);thr[y*W+x]=t}
+  const ix=new Uint32Array(thr.length).map((_,i)=>i).sort((a,b)=>thr[a]-thr[b]);ix.forEach((k,j)=>thr[k]=j/ix.length);last=-1}
+ const col=(r,g,b,a)=>(a<<24)|(b<<16)|(g<<8)|r;
+ function draw(p){p=Math.max(0,Math.min(1,p));if(p===last&&(p===0||p===1))return;last=p;const w=.05,pp=p*(1+2*w)-w,B=col(bg[0],bg[1],bg[2],255);
+  for(let i=0;i<thr.length;i++){const t=thr[i];
+   if(t<pp-w)u32[i]=0;
+   else if(t<pp+w){const k=1-Math.abs(t-pp)/w;if(Math.random()<.12+.4*k*k){const v=90+Math.random()*150*k|0;u32[i]=col(v,v*.84|0,v*.62|0,255)}else u32[i]=Math.random()<.5?0:B}
+   else u32[i]=Math.random()<.025?(()=>{const v=30+Math.random()*70|0;return col(v,v*.85|0,v*.65|0,255)})():B}
+  ctx.putImageData(img,0,0)}
+ if(W0)size(W0,H0);return{size,draw,cv}};
+
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+{const ck=$('#clock'),fmt=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Prague',hour:'2-digit',minute:'2-digit',hour12:true}),t=()=>ck.textContent='CET '+fmt.format(new Date());t();setInterval(t,20000)}
+let lenis=null;if(!RM&&window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+const go=y=>lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'});
+
+// pictures assemble out of warm grain as they arrive
+function reveal(cv,el,dur){if(!cv)return;const v=NoiseVeil(cv,{scale:3});const r=el.getBoundingClientRect();v.size(r.width,r.height);v.draw(0);
+ if(RM){cv.remove();return}const t0=performance.now();const step=now=>{const p=Math.min(1,(now-t0)/dur);v.draw(p<1?p*p*(3-2*p):1);if(p<1)requestAnimationFrame(step);else cv.remove()};requestAnimationFrame(step)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const img=e.target.querySelector('img'),f=()=>reveal(e.target.querySelector('.veil'),e.target,1100);img.complete?f():img.addEventListener('load',f,{once:true})}),{rootMargin:'0px 0px -8% 0px'});
+$$('.plate').forEach(p=>io.observe(p));
+
+// the story follows the pictures: the task while you look at the top, approach in the middle, result near the end
+const plates=$$('.plate'),tabs=$$('.tabs button'),says=$$('.say p'),box=$('.plates');
+let tab=0,hold=0;
+function setTab(i){if(i===tab)return;tab=i;tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));says.forEach((p,k)=>p.classList.toggle('on',k===i))}
+const top0=()=>parseFloat(getComputedStyle(box).paddingTop);
+function plateY(i){return plates[i].getBoundingClientRect().top+scrollY-top0()}
+tabs.forEach((b,i)=>b.addEventListener('click',()=>{setTab(i);hold=performance.now()+1600;if(innerWidth>=1024){const n=plates.length,k=[0,Math.round(n*.38),Math.round(n*.72)][i];go(plateY(Math.min(k,n-1)))}}));
+function onScroll(){const r=box.getBoundingClientRect(),span=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)));
+ if(performance.now()>hold&&innerWidth>=1024)setTab(p<.34?0:p<.68?1:2)}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+}
+</script>
+<script src="/grain.js" defer></script>
+<script src="/transition.js"></script>
+</body>
+</html>

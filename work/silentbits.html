@@ -17,7 +17,7 @@
 @font-face{font-family:"PP Neue Montreal";src:url(/fonts/ppneuemontreal-book.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"PP Neue Montreal";src:url(/fonts/ppneuemontreal-medium.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--f:"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif;--gut:clamp(16px,2.083vw,40px);--cg:clamp(10px,1.0417vw,20px);--line:#3a3943;--gold:#e8c896;--top:calc(var(--gut) + 44px + clamp(28px,3.2vw,60px));color-scheme:dark}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;background:#000;color:#fff}
 html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font:400 clamp(15px,.94vw,18px)/1.38 var(--f);letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -91,7 +91,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
 </head>
 <body>
 <header>
- <div class="hl"><nav class="links"><div class="pair"><a href="/">Home</a><a href="/lab/work3d.html">Work</a></div><a href="/#services">Services</a></nav>
+ <div class="hl"><nav class="links"><div class="pair"><a href="/" data-noise>Home</a><a href="/work" data-noise>Work</a></div><a href="/#services">Services</a></nav>
   <div class="meta"><span>Prague, <span class="dim">Milano</span></span><span id="clock">CET 00:00 PM</span></div></div>
  <div class="hr"><nav class="soc"><a href="https://www.instagram.com/anatolii_borovets/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/AnatoliiBorovets" target="_blank" rel="noopener">Behance</a></nav>
   <a class="btn" href="/#contact">Start a project<svg width="18" height="18" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -99,9 +99,9 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
 
 <main class="case" id="top">
  <aside class="panel">
-  <a class="back" href="/lab/work3d.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8l4.5-4.5M3 8l4.5 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>All work</a>
+  <a class="back" href="/work" data-noise><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8l4.5-4.5M3 8l4.5 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>All work</a>
   <div class="id">
-   <span class="lab">(Case 01/05)</span>
+   <span class="lab">(Case 03/07)</span>
    <h1>Silentbits</h1>
    <p class="lead">A studio that turns raw sensor data into decisions, finally explained by its own site.</p>
   </div>
@@ -116,7 +116,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
    <div class="say"><p class="on">Silentbits builds field and environmental intelligence for physical businesses: it turns raw sensor streams into decisions. Its old site explained none of that.</p><p>A dark, engineered look with glass 3D forms as the visual language, precise and technical but still human. Selected work and services come first, insights and a clear next step follow.</p><p>A studio website with case highlights, services, client words, insights and a contact path, plus the brand visuals that carry it.</p></div>
   </div>
   <div class="foot">
-   <a class="btn" href="https://www.behance.net/AnatoliiBorovets" target="_blank" rel="noopener">View on Behance<svg width="16" height="16" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   <a class="btn" href="https://www.behance.net/gallery/244835257/Boutique-digital-studio-Landing-page-Silentbits" target="_blank" rel="noopener">View on Behance<svg width="16" height="16" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
  </aside>
 
@@ -130,7 +130,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
   <figure class="plate"><img src="/work/img/silentbits/05.jpg" width="1402" height="863" alt="Silentbits website, section 5" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
   <figure class="plate"><img src="/work/img/silentbits/06.jpg" width="1402" height="1027" alt="Silentbits website, section 6" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
   <figure class="plate"><img src="/work/img/silentbits/07.jpg" width="1402" height="1291" alt="Silentbits website, section 7" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
-  <a class="next" href="/work/obscend">
+  <a class="next" href="/work/obscend" data-noise>
    <img src="/covers/obscend.jpg" alt="" loading="lazy">
    <div class="in"><div><span class="lab">(Next case) Brand strategy studio</span><h2>Obscend</h2></div>
     <svg viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -183,5 +183,6 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 }
 </script>
 <script src="/grain.js" defer></script>
+<script src="/transition.js"></script>
 </body>
 </html>

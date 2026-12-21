@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
-@font-face{font-family:"PP Neue Montreal";src:url(../fonts/ppneuemontreal-book.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"PP Neue Montreal";src:url(../fonts/ppneuemontreal-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url(/fonts/ppneuemontreal-book.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url(/fonts/ppneuemontreal-medium.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--f:"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif;--gut:clamp(16px,2.083vw,40px);--line:#3a3943;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:#000;color:#fff}
@@ -58,9 +58,9 @@ header a{color:#fff;text-decoration:none}header a:hover{color:#e8c896}
 </head>
 <body>
 <header id="hdr">
- <div class="hl"><nav class="links"><div class="pair"><a href="/">Home</a><a href="/#work">Work</a></div><a href="/#services">Services</a></nav>
+ <div class="hl"><nav class="links"><div class="pair"><a href="/" data-noise>Home</a><a href="/work">Work</a></div><a href="/#services">Services</a></nav>
   <div class="meta"><span>Prague, <span class="dim">Milano</span></span><span id="clock">CET 00:00 PM</span></div></div>
- <div class="hr"><nav class="soc"><a href="https://www.instagram.com/anatolii_borovets/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/AnatoliiBorovets" target="_blank" rel="noopener">Behance</a><a href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble</a></nav>
+ <div class="hr"><nav class="soc"><a href="https://www.instagram.com/anatolii_borovets/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/AnatoliiBorovets" target="_blank" rel="noopener">Behance</a><a href="https://dribbble.com/anatoliiborovets" target="_blank" rel="noopener">Dribbble</a></nav>
   <a class="hcta" href="/#contact">Start a project<svg width="18" height="18" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header>
 <section class="wk" id="wk">
@@ -77,19 +77,19 @@ header a{color:#fff;text-decoration:none}header a:hover{color:#e8c896}
 </section>
 <div class="cur" id="cur">Open project</div>
 <div class="after">End of the work section</div>
-<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"/lab/three.module.min.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 const W=[
- {n:'FIRN',t:'Real estate',y:'2026',idea:'Desert residences in Marfa, sold as a feeling of distance, not as square metres.',tags:['Art direction','Website','Real estate'],img:'../covers/firn.jpg',slug:'firn'},
- {n:'After Dark',t:'Sport & community',y:'2026',idea:'A night running club in Chicago, where the brand, the site and the members app feel like one product.',tags:['Brand identity','Website','App'],img:'../covers/afterdark.jpg',slug:'after-dark'},
- {n:'Silentbits',t:'Industrial IoT & data',y:'2025',idea:'A studio that turns raw sensor data into decisions, finally explained by its own site.',tags:['Landing page','Brand visuals'],img:'../covers/silentbits.jpg',slug:'silentbits'},
- {n:'Obscend',t:'Brand strategy studio',y:'2025',idea:'A strategy studio for brands drowning in noise: a site that speaks quietly and still gets heard.',tags:['Website','Art direction'],img:'../covers/obscend.jpg',slug:'obscend'},
- {n:'MIRA Estate',t:'Real estate',y:'2025',idea:'A real estate site where choosing a home starts with the place, not the price list.',tags:['Website','UI/UX'],img:'../covers/mira.jpg',slug:'mira-estate'},
- {n:'Nexari',t:'Crypto & fintech',y:'2026',idea:'Crypto without the stress: a calm story of what it is, why it is safe and how to start.',tags:['Landing page','Fintech'],img:'../covers/nexari.jpg',slug:'nexari'},
- {n:'Nervō Patch',t:'Wellness tech',y:'2025',idea:'A wellness wearable sold quietly: the product in the centre, the price where you look for it.',tags:['Product landing','E-commerce'],img:'../covers/nervo.jpg',slug:'nervo-patch'},
- {n:'Halo Senior Homes',t:'Senior care',y:'2026',idea:'Care homes with a brand that feels warm and trustworthy, never clinical.',tags:['Logo','Brand guidelines'],img:'../covers/halo.jpg',slug:'halo'}];
-const N=W.length,$=id=>document.getElementById(id),wk=$('wk');wk.style.setProperty('--n',N);const STEP=1.5,BE='https://www.behance.net/AnatoliiBorovets',PAGES=['silentbits','obscend','mira-estate','nexari','nervo-patch'],href=w=>PAGES.includes(w.slug)?'/work/'+w.slug:BE;
+ {n:'FIRN',t:'Real estate',y:'2026',idea:'Desert residences in Marfa, sold as a feeling of distance, not as square metres.',tags:['Art direction','Website','Real estate'],img:'/covers/firn.jpg',slug:'firn'},
+ {n:'After Dark',t:'Sport & community',y:'2026',idea:'A night running club in Chicago, where the brand, the site and the members app feel like one product.',tags:['Brand identity','Website','App'],img:'/covers/afterdark.jpg',slug:'after-dark'},
+ {n:'Silentbits',t:'Industrial IoT & data',y:'2025',idea:'A studio that turns raw sensor data into decisions, finally explained by its own site.',tags:['Landing page','Brand visuals'],img:'/covers/silentbits.jpg',slug:'silentbits'},
+ {n:'Obscend',t:'Brand strategy studio',y:'2025',idea:'A strategy studio for brands drowning in noise: a site that speaks quietly and still gets heard.',tags:['Website','Art direction'],img:'/covers/obscend.jpg',slug:'obscend'},
+ {n:'MIRA Estate',t:'Real estate',y:'2025',idea:'A real estate site where choosing a home starts with the place, not the price list.',tags:['Website','UI/UX'],img:'/covers/mira.jpg',slug:'mira-estate'},
+ {n:'Nexari',t:'Crypto & fintech',y:'2026',idea:'Crypto without the stress: a calm story of what it is, why it is safe and how to start.',tags:['Landing page','Fintech'],img:'/covers/nexari.jpg',slug:'nexari'},
+ {n:'Nervō Patch',t:'Wellness tech',y:'2025',idea:'A wellness wearable sold quietly: the product in the centre, the price where you look for it.',tags:['Product landing','E-commerce'],img:'/covers/nervo.jpg',slug:'nervo-patch'},
+ {n:'Halo Senior Homes',t:'Senior care',y:'2026',idea:'Care homes with a brand that feels warm and trustworthy, never clinical.',tags:['Logo','Brand guidelines'],img:'/covers/halo.jpg',slug:'halo'}];
+const N=W.length,$=id=>document.getElementById(id),wk=$('wk');wk.style.setProperty('--n',N);const STEP=1.5,BE='https://www.behance.net/AnatoliiBorovets',PAGES=['firn','after-dark','silentbits','obscend','mira-estate','nexari','nervo-patch'],href=w=>PAGES.includes(w.slug)?'/work/'+w.slug:BE;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('rail').insertAdjacentHTML('afterbegin',W.map((w,i)=>`<i style="top:${i/(N-1)*100}%"></i>`).join(''));
 {const ck=$('clock'),tk=()=>{try{ck.textContent='CET '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'})}catch(e){}};tk();setInterval(tk,20000)}
@@ -191,7 +191,7 @@ let mx=0,my=0,sx=0,sy=0,U=0,cur=-1,hovK=-1,cx=0,cy=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=-(e.clientY/innerHeight*2-1);cx=e.clientX;cy=e.clientY});
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
 function setText(i){const w=W[i];['t1','t2'].forEach(id=>$(id).classList.add('out'));
- setTimeout(()=>{$('pn').textContent=w.n;$('pi').textContent=w.idea;$('pt').innerHTML=w.tags.map(t=>`<span>${t}</span>`).join('');$('pg').href=href(w);$('pg').target=PAGES.includes(w.slug)?'':'_blank';['t1','t2'].forEach(id=>$(id).classList.remove('out'))},260);
+ setTimeout(()=>{$('pn').textContent=w.n;$('pi').textContent=w.idea;$('pt').innerHTML=w.tags.map(t=>`<span>${t}</span>`).join('');$('pg').href=href(w);$('pg').target=PAGES.includes(w.slug)?'':'_blank';$('pg').toggleAttribute('data-noise',PAGES.includes(w.slug));['t1','t2'].forEach(id=>$(id).classList.remove('out'))},260);
 }
 const sm=x=>x*x*x*(x*(x*6-15)+10);
 const tmp=new THREE.Vector3(),look=new THREE.Vector3(),corner=new THREE.Vector3();
@@ -227,9 +227,10 @@ R.setAnimationLoop(now=>{
   const X=(corner.x*.5+.5)*cv.clientWidth,Y=(-corner.y*.5+.5)*cv.clientHeight;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
  const fe=$('fr'),pad=14,fo=s.fm.uniforms.focus.value;fe.style.left=(x0-pad)+'px';fe.style.top=(y0-pad)+'px';fe.style.width=(x1-x0+pad*2)+'px';fe.style.height=(y1-y0+pad*2)+'px';fe.style.opacity=Math.max(0,(fo-.6)/.4);
 });
-cv.addEventListener('click',()=>{if(hovK>=0){const u=href(W[hovK]);u===BE?window.open(u,'_blank','noopener'):location.href=u}});
+cv.addEventListener('click',()=>{if(hovK>=0){const u=href(W[hovK]);u===BE?window.open(u,'_blank','noopener'):goNoise(u)}});
 $('rdot').style.top='0%';
 </script>
 <script src="/grain.js" defer></script>
+<script src="/transition.js"></script>
 </body>
 </html>

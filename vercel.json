@@ -10,6 +10,11 @@
       ],
       "destination": "https://anatoliiborovets.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/lab/work3d",
+      "destination": "/work",
+      "permanent": false
     }
   ],
   "cleanUrls": true
