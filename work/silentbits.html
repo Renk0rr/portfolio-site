@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Silentbits, case by Anatolii Borovets</title>
+<meta name="description" content="A studio that turns raw sensor data into decisions, finally explained by its own site.">
+<meta property="og:title" content="Silentbits, case by Anatolii Borovets">
+<meta property="og:description" content="A studio that turns raw sensor data into decisions, finally explained by its own site.">
+<meta property="og:image" content="https://anatoliiborovets.com/covers/silentbits.jpg">
+<meta property="og:url" content="https://anatoliiborovets.com/work/silentbits">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/fonts/ppneuemontreal-book.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(/fonts/ppneuemontreal-book.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url(/fonts/ppneuemontreal-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--f:"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif;--gut:clamp(16px,2.083vw,40px);--cg:clamp(10px,1.0417vw,20px);--line:#3a3943;--gold:#e8c896;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:400 clamp(16px,1.05vw,20px)/1.35 var(--f);letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+header{position:fixed;z-index:15;top:calc(var(--gut) + env(safe-area-inset-top,0px));left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;align-items:center;white-space:nowrap;font-size:clamp(14px,.94vw,18px);mix-blend-mode:difference}
+header a{color:#fff;text-decoration:none}header a:hover{color:var(--gold)}
+.hl{display:flex;justify-content:space-between;align-items:center;width:39.9%}.links{display:flex;gap:19px;align-items:center}.links .pair{display:flex;justify-content:space-between;width:136px}
+.meta{display:flex;gap:44px}.dim{color:rgba(255,255,255,.45)}
+.hr{display:flex;justify-content:space-between;align-items:center;width:max(32.6%,max-content);gap:clamp(32px,7vw,136px)}.soc{display:flex;gap:12px}
+.hcta{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:5px}
+@media (max-width:1320px){.meta,.soc{display:none}.hl,.hr{width:auto}}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cg);padding:0 var(--gut)}
+.lab{font-size:13px;letter-spacing:0;color:rgba(255,255,255,.45)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.1,1)}
+.hero.in img{transform:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.88) 100%)}
+.hero .veil{position:absolute;inset:0;width:100%;height:100%;z-index:1;image-rendering:pixelated}
+.hero .g{position:absolute;left:0;right:0;bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px));z-index:2;align-items:end}
+.hero h1{grid-column:1/9;margin:10px 0 0;font:400 clamp(56px,7.4vw,150px)/.92 var(--f);letter-spacing:-.055em}
+.hero .lead{grid-column:9/13;margin:0;color:rgba(255,255,255,.78);text-wrap:pretty}
+/* facts */
+.facts{padding-top:clamp(28px,3vw,56px);padding-bottom:clamp(28px,3vw,56px);border-bottom:1px solid var(--line);margin:0 var(--gut);padding-left:0;padding-right:0}
+.facts>div{grid-column:span 3}.facts p{margin:8px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{font-size:13px;letter-spacing:0;padding:5px 9px;border:1px solid var(--line);border-radius:5px;color:rgba(255,255,255,.75)}
+/* story */
+.story{padding-top:clamp(80px,9vw,180px);padding-bottom:clamp(80px,9vw,180px);row-gap:clamp(56px,5vw,96px)}
+.story .lab{grid-column:1/4}
+.story .big{grid-column:4/12;margin:0;font:400 clamp(28px,2.6vw,52px)/1.08 var(--f);letter-spacing:-.04em;text-wrap:pretty}
+.story .txt{grid-column:4/9;margin:0;color:rgba(255,255,255,.75);text-wrap:pretty}
+.rv{opacity:0;transform:translateY(24px);filter:blur(8px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.1,1),filter 1s}
+.rv.in{opacity:1;transform:none;filter:none}
+/* the website, one long continuous page */
+.site{padding:0 var(--gut)}
+.site .head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px}
+.frame{position:relative;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#0b0b0b}
+.shot{position:relative;margin:0;line-height:0}
+.shot img{display:block;width:100%;height:auto}
+.shot .veil{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+/* next case */
+.next{display:block;position:relative;margin:clamp(80px,9vw,180px) var(--gut) 0;height:min(78svh,760px);border-radius:5px;overflow:hidden;text-decoration:none}
+.next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.9);transform:scale(1.02);transition:filter .8s,transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.next:hover img{filter:brightness(.7) saturate(1);transform:none}
+.next .in{position:absolute;left:clamp(18px,2vw,32px);right:clamp(18px,2vw,32px);bottom:clamp(18px,2vw,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.next h2{margin:8px 0 0;font:400 clamp(44px,5.6vw,112px)/.92 var(--f);letter-spacing:-.05em}
+.next svg{flex:none;width:clamp(36px,3.4vw,64px);height:auto;transition:transform .5s}
+.next:hover svg{transform:translate(4px,-4px)}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:rgba(255,255,255,.5)}
+footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:30;pointer-events:none;opacity:.07;will-change:transform;contain:strict;background-size:256px 256px;animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-7%,4%)}33%{transform:translate(5%,-6%)}50%{transform:translate(-4%,-3%)}67%{transform:translate(6%,5%)}83%{transform:translate(-6%,7%)}100%{transform:translate(0,0)}}
+@media (max-width:900px){.hero h1,.hero .lead{grid-column:1/13}.hero .lead{margin-top:16px}.facts>div{grid-column:span 6;margin-bottom:18px}
+ .story .lab,.story .big,.story .txt{grid-column:1/13}.story .lab{margin-bottom:-36px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.grain{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hl"><nav class="links"><div class="pair"><a href="/">Home</a><a href="/lab/work3d.html">Work</a></div><a href="/#services">Services</a></nav>
+  <div class="meta"><span>Prague, <span class="dim">Milano</span></span><span id="clock">CET 00:00 PM</span></div></div>
+ <div class="hr"><nav class="soc"><a href="https://www.instagram.com/anatolii_borovets/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/AnatoliiBorovets" target="_blank" rel="noopener">Behance</a></nav>
+  <a class="hcta" href="/#contact">Start a project<svg width="18" height="18" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</header>
+
+<section class="hero" id="top">
+ <img src="/covers/silentbits.jpg" alt="Silentbits cover" fetchpriority="high">
+ <canvas class="veil" id="hv" aria-hidden="true"></canvas>
+ <div class="g"><div style="grid-column:1/9"><span class="lab">(Case)</span><h1>Silentbits</h1></div><p class="lead">A studio that turns raw sensor data into decisions, finally explained by its own site.</p></div>
+</section>
+
+<div class="g facts">
+ <div><span class="lab">Industry</span><p>Industrial IoT &amp; data</p></div>
+ <div><span class="lab">Role</span><p>Web &amp; brand designer</p></div>
+ <div><span class="lab">Year</span><p>2025</p></div>
+ <div><span class="lab">Scope</span><div class="tags"><span>Landing page</span><span>Brand visuals</span><span>Dev handoff</span></div></div>
+</div>
+
+<section class="g story">
+ <span class="lab rv">(01) Task</span><p class="big rv">Silentbits builds field and environmental intelligence for physical businesses: it turns raw sensor streams into decisions. Its old site explained none of that.</p>
+ <span class="lab rv">(02) Approach</span><p class="txt rv">A dark, engineered look with glass 3D forms as the visual language, precise and technical but still human. Selected work and services come first, insights and a clear next step follow.</p>
+ <span class="lab rv">(03) Result</span><p class="txt rv">A studio website with case highlights, services, client words, insights and a contact path, plus the brand visuals that carry it.</p>
+</section>
+
+<section class="site">
+ <div class="head"><span class="lab">(04) The website</span><span class="lab">Desktop, full page</span></div>
+ <div class="frame">
+  <figure class="shot"><img src="/work/img/silentbits/01.jpg" width="1402" height="904" alt="Silentbits website, section 1" loading="eager" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="shot"><img src="/work/img/silentbits/02.jpg" width="1402" height="1122" alt="Silentbits website, section 2" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="shot"><img src="/work/img/silentbits/03.jpg" width="1402" height="1945" alt="Silentbits website, section 3" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="shot"><img src="/work/img/silentbits/04.jpg" width="1402" height="848" alt="Silentbits website, section 4" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="shot"><img src="/work/img/silentbits/05.jpg" width="1402" height="863" alt="Silentbits website, section 5" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="shot"><img src="/work/img/silentbits/06.jpg" width="1402" height="1027" alt="Silentbits website, section 6" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+  <figure class="shot"><img src="/work/img/silentbits/07.jpg" width="1402" height="1291" alt="Silentbits website, section 7" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
+ </div>
+</section>
+
+<a class="next" href="/work/obscend">
+ <img src="/covers/obscend.jpg" alt="" loading="lazy">
+ <div class="in"><div><span class="lab">(Next case) Brand strategy studio</span><h2>Obscend</h2></div>
+  <svg viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</a>
+
+<footer><span>&copy; 2026 Anatolii Borovets</span><a href="mailto:tolirast@gmail.com">tolirast@gmail.com</a><a href="/lab/work3d.html">All work</a><a href="#top" id="btt">Back to top</a></footer>
+
+<script src="/lenis.min.js"></script>
+<script>
+window.NoiseVeil=function(cv,o){o=o||{};const S=o.scale||2,W0=o.w,H0=o.h;let W=1,H=1,ctx=cv.getContext('2d'),img,u32,thr,last=-1;
+ const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,h=(a,b)=>{const t=Math.sin(a*127.1+b*311.7)*43758.5453;return t-Math.floor(t)};
+  const sx=xf*xf*(3-2*xf),sy=yf*yf*(3-2*yf);return (h(xi,yi)*(1-sx)+h(xi+1,yi)*sx)*(1-sy)+(h(xi,yi+1)*(1-sx)+h(xi+1,yi+1)*sx)*sy};
+ const bg=o.bg||[0,0,0],dir=o.dir||0;
+ function size(w,h){W=Math.max(2,Math.round(w/S));H=Math.max(2,Math.round(h/S));if(cv.width===W&&cv.height===H&&thr)return;cv.width=W;cv.height=H;
+  img=ctx.createImageData(W,H);u32=new Uint32Array(img.data.buffer);const sc=o.blob||22/S,key=W+'x'+H+'|'+sc+'|'+dir,C=NoiseVeil.cache||(NoiseVeil.cache={});if(C[key]){thr=C[key];last=-1;return}thr=C[key]=new Float32Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let t=.45*Math.random()+.55*vn(x/sc,y/sc);if(dir)t=t*.6+.4*(dir>0?y/H:1-y/H);thr[y*W+x]=t}
+  const ix=new Uint32Array(thr.length).map((_,i)=>i).sort((a,b)=>thr[a]-thr[b]);ix.forEach((k,j)=>thr[k]=j/ix.length);last=-1}
+ const col=(r,g,b,a)=>(a<<24)|(b<<16)|(g<<8)|r;
+ function draw(p){p=Math.max(0,Math.min(1,p));if(p===last&&(p===0||p===1))return;last=p;const w=.05,pp=p*(1+2*w)-w,B=col(bg[0],bg[1],bg[2],255);
+  for(let i=0;i<thr.length;i++){const t=thr[i];
+   if(t<pp-w)u32[i]=0;
+   else if(t<pp+w){const k=1-Math.abs(t-pp)/w;if(Math.random()<.12+.4*k*k){const v=90+Math.random()*150*k|0;u32[i]=col(v,v*.84|0,v*.62|0,255)}else u32[i]=Math.random()<.5?0:B}
+   else u32[i]=Math.random()<.025?(()=>{const v=30+Math.random()*70|0;return col(v,v*.85|0,v*.65|0,255)})():B}
+  ctx.putImageData(img,0,0)}
+ if(W0)size(W0,H0);return{size,draw,cv}};
+
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// clock
+{const ck=document.getElementById('clock'),fmt=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Prague',hour:'2-digit',minute:'2-digit',hour12:true}),t=()=>ck.textContent='CET '+fmt.format(new Date());t();setInterval(t,20000)}
+// smooth scroll like the main site
+let lenis=null;if(!RM&&window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+document.getElementById('btt').addEventListener('click',e=>{e.preventDefault();lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'})});
+// a veil that assembles a picture out of warm grain
+function reveal(cv,el,dur){const v=NoiseVeil(cv,{scale:3});const r=el.getBoundingClientRect();v.size(r.width,r.height);v.draw(0);
+ if(RM){cv.remove();return}const t0=performance.now();const step=now=>{const p=Math.min(1,(now-t0)/dur);v.draw(p<1?p*p*(3-2*p):1);if(p<1)requestAnimationFrame(step);else cv.remove()};requestAnimationFrame(step)}
+// hero
+{const h=document.querySelector('.hero'),img=h.querySelector('img'),go=()=>{h.classList.add('in');reveal(document.getElementById('hv'),h,1500)};img.complete?go():img.addEventListener('load',go,{once:true})}
+// text and pictures arrive as you reach them
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ if(e.target.classList.contains('rv'))e.target.classList.add('in');
+ else{const c=e.target.querySelector('.veil'),img=e.target.querySelector('img');const go=()=>reveal(c,e.target,1100);img.complete?go():img.addEventListener('load',go,{once:true})}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv,.shot').forEach(el=>io.observe(el));
+// film grain, the same as the main site
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),im=x.createImageData(256,256);
+ for(let i=0;i<im.data.length;i+=4){const v=Math.random()<.5?0:Math.pow(Math.random(),3)*255|0;im.data[i]=255;im.data[i+1]=235;im.data[i+2]=204;im.data[i+3]=v}
+ x.putImageData(im,0,0);const d=document.createElement('div');d.className='grain';d.setAttribute('aria-hidden','true');d.style.backgroundImage=`url(${c.toDataURL()})`;document.body.appendChild(d)}
+}
+</script>
+</body>
+</html>

@@ -1,5 +1,16 @@
 {
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "anatolii-borovets.vercel.app" }], "destination": "https://anatoliiborovets.com/:path*", "permanent": true }
-  ]
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "anatolii-borovets.vercel.app"
+        }
+      ],
+      "destination": "https://anatoliiborovets.com/:path*",
+      "permanent": true
+    }
+  ],
+  "cleanUrls": true
 }
