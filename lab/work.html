@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Selected work, signal lab</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(../fonts/ppneuemontreal-book.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url(../fonts/ppneuemontreal-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--f:"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif;--gut:clamp(16px,2.083vw,40px);--line:#3a3943;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff}
+body{font:400 16px/1.3 var(--f);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+.wk{position:relative;height:calc(var(--n) * 100svh)}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;pointer-events:none}
+.top{position:absolute;top:var(--gut);left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.5)}
+.top b{font-weight:400;color:#fff}
+.frame{position:absolute;pointer-events:none;transition:opacity .4s}
+.frame i{position:absolute;width:14px;height:14px;border:1px solid rgba(232,200,150,.85)}
+.frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.frame span{position:absolute;left:0;top:-22px;font-size:12px;letter-spacing:0;color:#e8c896;white-space:nowrap}
+.frame em{position:absolute;right:0;top:-22px;font-style:normal;font-size:12px;letter-spacing:0;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.info{position:absolute;left:var(--gut);bottom:var(--gut);display:grid;grid-template-columns:minmax(0,220px) minmax(0,360px);gap:0 40px;align-items:end;pointer-events:auto}
+.info small{display:block;font-size:13px;letter-spacing:0;color:rgba(255,255,255,.45);margin-bottom:10px}
+.info h2{margin:0 0 14px;font:400 clamp(28px,2.4vw,44px)/1 var(--f);letter-spacing:-.04em}
+.info p{margin:0 0 14px;color:rgba(255,255,255,.72);text-wrap:pretty}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:12px;letter-spacing:0;padding:5px 9px;border:1px solid var(--line);border-radius:5px;color:rgba(255,255,255,.7)}
+.go{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:5px;color:#fff;text-decoration:none;font-size:15px;transition:border-color .3s,background .3s}
+.go:hover{border-color:#e8c896;background:rgba(232,200,150,.08)}
+.txt{transition:opacity .45s,filter .45s,transform .45s}
+.txt.out{opacity:0;filter:blur(8px);transform:translateY(8px)}
+.list{position:absolute;right:var(--gut);bottom:var(--gut);text-align:right;font-size:14px;line-height:1.55;pointer-events:auto}
+.list a{display:block;color:rgba(255,255,255,.32);text-decoration:none;transition:color .3s}
+.list a.on{color:#fff}.list a.on::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#e8c896;box-shadow:0 0 8px #e8c896;margin-right:10px;vertical-align:2px}
+.list a:hover{color:#fff}
+.hint{position:absolute;left:50%;bottom:var(--gut);transform:translateX(-50%);font-size:13px;letter-spacing:0;color:rgba(255,255,255,.4)}
+.after{height:60svh;display:grid;place-items:center;color:rgba(255,255,255,.4)}
+@media (max-width:820px){.info{grid-template-columns:1fr;right:var(--gut)}.list,.hint{display:none}}
+</style>
+</head>
+<body>
+<section class="wk" id="wk">
+ <div class="pin">
+  <canvas id="c"></canvas>
+  <div class="hud">
+   <div class="top"><span><b>Selected work</b> (08)</span><span id="cnt">01 / 08</span></div>
+   <div class="frame" id="fr"><i></i><i></i><i></i><i></i><span id="frn"></span><em id="fre"></em></div>
+   <div class="info"><div class="txt" id="t1"><small>Project</small><h2 id="pn"></h2><a class="go" href="#" id="pg">Open project <svg width="16" height="16" viewBox="0 0 23 23" fill="none"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></div>
+    <div class="txt" id="t2"><small>Info</small><p id="pi"></p><div class="tags" id="pt"></div></div></div>
+   <nav class="list" id="ls"></nav>
+   <div class="hint">Scroll to tune the next signal</div>
+  </div>
+ </div>
+</section>
+<div class="after">End of the work section</div>
+<script>
+{
+const W=[
+ {n:'FIRN',t:'Real estate',y:'2026',idea:'Desert residences in Marfa, sold as a feeling of distance, not as square metres.',tags:['Art direction','Website','Real estate'],img:'../covers/firn.jpg'},
+ {n:'After Dark',t:'Sport & community',y:'2026',idea:'A night running club in Chicago, where the brand, the site and the members app feel like one product.',tags:['Brand identity','Website','App'],img:'../covers/afterdark.jpg'},
+ {n:'Silentbits',t:'Industrial IoT & data',y:'2025',idea:'A studio that turns raw sensor data into decisions, finally explained by its own site.',tags:['Landing page','Brand visuals'],img:'../covers/silentbits.jpg'},
+ {n:'Obscend',t:'Brand strategy studio',y:'2025',idea:'A strategy studio for brands drowning in noise: a site that speaks quietly and still gets heard.',tags:['Website','Art direction'],img:'../covers/obscend.jpg'},
+ {n:'MIRA Estate',t:'Real estate',y:'2025',idea:'A real estate site where choosing a home starts with the place, not the price list.',tags:['Website','UI/UX'],img:'../covers/mira.jpg'},
+ {n:'Nexari',t:'Crypto & fintech',y:'2026',idea:'Crypto without the stress: a calm story of what it is, why it is safe and how to start.',tags:['Landing page','Fintech'],img:'../covers/nexari.jpg'},
+ {n:'Nervō Patch',t:'Wellness tech',y:'2025',idea:'A wellness wearable sold quietly: the product in the centre, the price where you look for it.',tags:['Product landing','E-commerce'],img:'../covers/nervo.jpg'},
+ {n:'Halo Senior Homes',t:'Senior care',y:'2026',idea:'Care homes with a brand that feels warm and trustworthy, never clinical.',tags:['Logo','Brand guidelines'],img:'../covers/halo.jpg'}];
+const N=W.length,wk=document.getElementById('wk');wk.style.setProperty('--n',N+1);
+const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,premultipliedAlpha:false});
+const $=id=>document.getElementById(id),pad=i=>String(i+1).padStart(2,'0');
+$('ls').innerHTML=W.map((w,i)=>`<a href="#" data-i="${i}">${w.n}</a>`).join('');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- shaders: a sheet of warm grains that holds a case image (signal), scatters into noise on scroll, and re-forms as the next case */
+const VS=`#version 300 es
+precision highp float;
+in vec2 uv;in vec4 rn;
+uniform sampler2D A,B;uniform float t,time,hov,asp,free,ps,dpr;uniform vec2 mo,mw,rot;uniform mat4 P;
+out vec3 col;out float al;
+vec3 hash3(vec3 p){p=fract(p*vec3(.1031,.103,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx)-.5;}
+vec3 flow(vec3 p,float s){ // cheap swirling noise field for the scatter
+ return vec3(sin(p.y*2.1+s*1.3+cos(p.z*1.7)),sin(p.z*1.9-s*1.1+cos(p.x*2.3)),sin(p.x*1.7+s*.9+cos(p.y*2.9)));}
+void main(){
+ vec3 ca=texture(A,uv).rgb,cb=texture(B,uv).rgb;
+ float d=rn.x*.55,k=smoothstep(d,d+.45,t);
+ vec3 c=mix(ca,cb,k);float L=dot(c,vec3(.299,.587,.114));
+ float s=sin(k*3.14159);s=s*s; // scatter peaks mid-way
+ // the sheet, 3:2, a slight relief from brightness so it reads as a surface of grains
+ vec3 p=vec3((uv.x-.5)*1.5,(uv.y-.5),0.);
+ p.z+=(L-.5)*.06+ (rn.y-.5)*.012;
+ // loose grains that never settle: the residual noise around the signal
+ float loose=step(.965,rn.z);
+ vec3 drift=flow(vec3(uv*4.,rn.w*6.),time*.25+rn.w*6.)*(.03+loose*.22);
+ p+=drift*(.25+loose);
+ // scatter into a cloud between cases
+ vec3 sc=flow(vec3(uv*2.3,rn.w*3.),rn.y*6.+time*.12)*.9+hash3(vec3(uv*91.,rn.w*13.))*vec3(1.4,1.,1.8);
+ p+=sc*s*(.55+rn.x*.7);
+ // cursor: push grains away from the pointer and lift them, like a ripple in the signal
+ vec2 dv=p.xy-mw;float r=length(dv),f=exp(-r*r/.006)*hov;
+ p.xy+=normalize(dv+1e-4)*f*.035;p.z+=f*.12+sin(r*60.-time*4.)*f*.01;
+ // parallax tilt from the mouse
+ float cy=cos(rot.x),sy=sin(rot.x),cx=cos(rot.y),sx=sin(rot.y);
+ p=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z);p=vec3(p.x,cx*p.y-sx*p.z,sx*p.y+cx*p.z);
+ vec4 q=P*vec4(p+vec3(0.,.06,-2.75),1.);gl_Position=q;
+ // warm grade: the case keeps its colours, pulled toward the site's warm light
+ vec3 warm=vec3(1.,.93,.82)*L;c=mix(c,warm,.28)*1.08;
+ c+=vec3(1.,.85,.6)*f*.35;
+ float coc=abs(p.z)*1.8+s*1.4+loose*.8; // depth of field: scattered grains blur into bokeh
+ gl_PointSize=ps*dpr*(1.+coc*2.2)/q.w*2.75;
+ al=clamp(1.15/(1.+coc*coc*6.),.05,1.)*(1.-loose*.35);
+ col=c;
+}`;
+const FS=`#version 300 es
+precision highp float;in vec3 col;in float al;out vec4 o;
+void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;if(r>1.)discard;float a=al*exp(-r*2.2);o=vec4(col*a,a);}`;
+// dust around the sheet
+const DVS=`#version 300 es
+precision highp float;in vec4 rn;uniform float time,dpr,s;uniform vec2 rot;uniform mat4 P;out float al;
+void main(){vec3 p=(rn.xyz-.5)*vec3(5.,3.2,3.);p.y+=mod(time*.01*(rn.w+.2)+rn.y,1.)*0.;
+ p+=vec3(sin(time*.1+rn.w*20.),cos(time*.13+rn.x*20.),sin(time*.07+rn.y*20.))*.05;
+ float cy=cos(rot.x*.6),sy=sin(rot.x*.6);p=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z);
+ vec4 q=P*vec4(p+vec3(0.,0.,-2.6),1.);gl_Position=q;float z=abs(p.z+.4);
+ gl_PointSize=dpr*(1.5+z*6.)*(1.+s)/q.w*2.;al=(.22+rn.w*.25)/(1.+z*z*2.);}`;
+const DFS=`#version 300 es
+precision highp float;in float al;out vec4 o;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;if(r>1.)discard;float a=al*exp(-r*2.);o=vec4(vec3(1.,.9,.75)*a,a);}`;
+if(!gl){document.body.classList.add('nogl')}else{
+function prog(v,f){const mk=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
+ const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,v));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);const U={};p.u=n=>U[n]??(U[n]=gl.getUniformLocation(p,n));return p}
+const P1=prog(VS,FS),P2=prog(DVS,DFS);
+let NX=innerWidth<820?260:500,NY=Math.round(NX/1.5);
+const cnt=NX*NY,uvA=new Float32Array(cnt*2),rnA=new Float32Array(cnt*4);
+for(let y=0,i=0;y<NY;y++)for(let x=0;x<NX;x++,i++){uvA[i*2]=(x+.5+(Math.random()-.5)*.6)/NX;uvA[i*2+1]=1-(y+.5+(Math.random()-.5)*.6)/NY;rnA.set([Math.random(),Math.random(),Math.random(),Math.random()],i*4)}
+const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+const buf=(data,loc,n)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0)};
+buf(uvA,gl.getAttribLocation(P1,'uv'),2);buf(rnA,gl.getAttribLocation(P1,'rn'),4);
+const DN=5000,dA=new Float32Array(DN*4);for(let i=0;i<dA.length;i++)dA[i]=Math.random();
+const vao2=gl.createVertexArray();gl.bindVertexArray(vao2);buf(dA,gl.getAttribLocation(P2,'rn'),4);gl.bindVertexArray(null);
+// textures
+const tex=W.map(w=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([20,18,16,255]));
+ const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)};im.src=w.img;
+ [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));return t});
+let dpr=1,Wc=0,Hc=0;
+function size(){dpr=Math.min(1.5,devicePixelRatio||1);Wc=cv.clientWidth;Hc=cv.clientHeight;cv.width=Wc*dpr|0;cv.height=Hc*dpr|0}
+size();addEventListener('resize',size);
+function persp(f,a,n,fa){const t=1/Math.tan(f/2);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0])}
+// input
+let mx=0,my=0,sx=0,sy=0,hv=0,hvT=0,mwx=0,mwy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=-(e.clientY/innerHeight*2-1)});
+// state
+let cur=-1,P=0,Ps=0;
+function setText(i){const w=W[i];['t1','t2'].forEach(id=>$(id).classList.add('out'));
+ setTimeout(()=>{$('pn').textContent=w.n;$('pi').textContent=w.idea;$('pt').innerHTML=w.tags.map(t=>`<span>${t}</span>`).join('');
+  $('frn').textContent=w.t;$('fre').textContent=w.y;$('cnt').textContent=pad(i)+' / '+String(N).padStart(2,'0');
+  ['t1','t2'].forEach(id=>$(id).classList.remove('out'))},260);
+ [...$('ls').children].forEach((a,k)=>a.classList.toggle('on',k===i))}
+$('ls').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const i=+a.dataset.i;scrollTo({top:wk.offsetTop+i*innerHeight,behavior:'smooth'})});
+const T0=performance.now();
+function frame(now){
+ const time=(now-T0)/1000,r=wk.getBoundingClientRect();
+ // scroll: each case holds still in the middle of its screen, the hand-over happens between
+ P=Math.min(N-1,Math.max(0,-r.top/innerHeight));Ps+=(P-Ps)*.12;
+ const i=Math.min(N-2,Math.floor(Ps)),fr=Ps-i,t=N>1?Math.min(1,Math.max(0,(fr-.3)/.55)):0;
+ const show=Math.round(Ps);if(show!==cur){cur=show;setText(cur)}
+ sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+ // pointer over the sheet?
+ const a=Wc/Hc,fov=.62,tz=2.75,hh=Math.tan(fov/2)*tz,hw=hh*a;
+ const wxp=sx*hw,wyp=sy*hh-.06;mwx=wxp;mwy=wyp;
+ hvT=(Math.abs(wxp)<.75&&Math.abs(wyp)<.5&&t<.05)?1:0;hv+=(hvT-hv)*.08;
+ gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ const Pm=persp(fov,a,.1,20),rot=[RM?0:sx*.22,RM?0:-sy*.14],scat=Math.sin(t*Math.PI);
+ gl.useProgram(P2);gl.bindVertexArray(vao2);gl.uniformMatrix4fv(P2.u('P'),false,Pm);gl.uniform1f(P2.u('time'),time);gl.uniform1f(P2.u('dpr'),dpr);gl.uniform1f(P2.u('s'),scat);gl.uniform2f(P2.u('rot'),rot[0],rot[1]);
+ gl.drawArrays(gl.POINTS,0,DN);
+ gl.useProgram(P1);gl.bindVertexArray(vao);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.uniform1i(P1.u('A'),0);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[i+1]||tex[i]);gl.uniform1i(P1.u('B'),1);
+ gl.uniformMatrix4fv(P1.u('P'),false,Pm);gl.uniform1f(P1.u('t'),t);gl.uniform1f(P1.u('time'),RM?0:time);gl.uniform1f(P1.u('hov'),hv);
+ gl.uniform2f(P1.u('mw'),mwx*.98,mwy*.98);gl.uniform2f(P1.u('rot'),rot[0],rot[1]);gl.uniform1f(P1.u('dpr'),dpr);
+ gl.uniform1f(P1.u('ps'),(1/NY)*(Hc/2)/(Math.tan(fov/2)*tz)*1.75);
+ gl.drawArrays(gl.POINTS,0,cnt);
+ // tracking frame: project the sheet's corners (approx, ignoring the small tilt)
+ const fz=Math.tan(fov/2)*tz,sw=.75/(fz*a)*Wc/2,sh=.5/fz*Hc/2,fe=$('fr');
+ fe.style.left=(Wc/2-sw+sx*14)+'px';fe.style.top=(Hc/2-sh-sy*10-.06/fz*Hc/2)+'px';fe.style.width=sw*2+'px';fe.style.height=sh*2+'px';fe.style.opacity=1-Math.min(1,scat*2.5);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame)}
+}
+</script>
+</body>
+</html>
