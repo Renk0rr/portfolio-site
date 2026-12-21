@@ -13,10 +13,21 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:#000;color:#fff}
 body{font:400 16px/1.3 var(--f);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
-.wk{position:relative;height:calc(var(--n) * 100svh)}
+.wk{position:relative;height:calc((var(--n) - 1) * 62svh + 100svh)}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hud{position:absolute;inset:0;pointer-events:none}
+header{position:fixed;z-index:15;top:calc(var(--gut) + env(safe-area-inset-top,0px));left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;align-items:center;white-space:nowrap;font-size:clamp(14px,.94vw,18px)}
+header a{color:#fff;text-decoration:none}header a:hover{color:#e8c896}
+.hl{display:flex;justify-content:space-between;align-items:center;width:39.9%}.links{display:flex;gap:19px;align-items:center}.links .pair{display:flex;justify-content:space-between;width:136px}
+.meta{display:flex;gap:44px}.dim{color:rgba(255,255,255,.45)}
+.hr{display:flex;justify-content:space-between;align-items:center;width:max(32.6%,max-content);gap:clamp(32px,7vw,136px)}.soc{display:flex;gap:12px}
+.hcta{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:5px;background:rgba(18,18,18,.35);transition:border-color .3s,background .3s}
+.hcta:hover{border-color:#e8c896;color:#fff!important;background:rgba(232,200,150,.08)}
+@media (max-width:1320px){.meta,.soc{display:none}.hl,.hr{width:auto}}
+.rail{position:absolute;right:var(--gut);top:50%;height:34vh;width:1px;background:rgba(255,255,255,.14);transform:translateY(-50%)}
+.rail i{position:absolute;left:-3px;width:7px;height:1px;background:rgba(255,255,255,.35)}
+.rail b{position:absolute;left:-2.5px;top:0;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#e8c896;box-shadow:0 0 10px #e8c896}
 .top{position:absolute;top:var(--gut);left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.5)}
 .top b{font-weight:400;color:#fff}
 .frame{position:absolute;pointer-events:none;transition:opacity .4s}
@@ -46,16 +57,21 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
+<header id="hdr">
+ <div class="hl"><nav class="links"><div class="pair"><a href="/">Home</a><a href="/#work">Work</a></div><a href="/#services">Services</a></nav>
+  <div class="meta"><span>Prague, <span class="dim">Milano</span></span><span id="clock">CET 00:00 PM</span></div></div>
+ <div class="hr"><nav class="soc"><a href="https://www.instagram.com/anatolii_borovets/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/AnatoliiBorovets" target="_blank" rel="noopener">Behance</a><a href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble</a></nav>
+  <a class="hcta" href="/#contact">Start a project<svg width="18" height="18" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</header>
 <section class="wk" id="wk">
  <div class="pin">
   <canvas id="c"></canvas>
   <div class="hud">
-   <div class="top"><span><b>Selected work</b> (08)</span><span id="cnt">01 / 08</span></div>
-   <div class="frame" id="fr"><i></i><i></i><i></i><i></i><span id="frn"></span><em id="fre"></em></div>
+   
+   <div class="frame" id="fr"><i></i><i></i><i></i><i></i></div>
    <div class="info"><div class="txt" id="t1"><small>Project</small><h2 id="pn"></h2><a class="go" href="#" id="pg">Open project <svg width="16" height="16" viewBox="0 0 23 23" fill="none"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></div>
     <div class="txt" id="t2"><small>Info</small><p id="pi"></p><div class="tags" id="pt"></div></div></div>
-   <nav class="list" id="ls"></nav>
-   <div class="hint">Scroll to travel to the next signal</div>
+   <div class="rail" id="rail"><b id="rdot"></b></div>
   </div>
  </div>
 </section>
@@ -65,17 +81,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <script type="module">
 import * as THREE from 'three';
 const W=[
- {n:'FIRN',t:'Real estate',y:'2026',idea:'Desert residences in Marfa, sold as a feeling of distance, not as square metres.',tags:['Art direction','Website','Real estate'],img:'../covers/firn.jpg'},
- {n:'After Dark',t:'Sport & community',y:'2026',idea:'A night running club in Chicago, where the brand, the site and the members app feel like one product.',tags:['Brand identity','Website','App'],img:'../covers/afterdark.jpg'},
- {n:'Silentbits',t:'Industrial IoT & data',y:'2025',idea:'A studio that turns raw sensor data into decisions, finally explained by its own site.',tags:['Landing page','Brand visuals'],img:'../covers/silentbits.jpg'},
- {n:'Obscend',t:'Brand strategy studio',y:'2025',idea:'A strategy studio for brands drowning in noise: a site that speaks quietly and still gets heard.',tags:['Website','Art direction'],img:'../covers/obscend.jpg'},
- {n:'MIRA Estate',t:'Real estate',y:'2025',idea:'A real estate site where choosing a home starts with the place, not the price list.',tags:['Website','UI/UX'],img:'../covers/mira.jpg'},
- {n:'Nexari',t:'Crypto & fintech',y:'2026',idea:'Crypto without the stress: a calm story of what it is, why it is safe and how to start.',tags:['Landing page','Fintech'],img:'../covers/nexari.jpg'},
- {n:'Nervō Patch',t:'Wellness tech',y:'2025',idea:'A wellness wearable sold quietly: the product in the centre, the price where you look for it.',tags:['Product landing','E-commerce'],img:'../covers/nervo.jpg'},
- {n:'Halo Senior Homes',t:'Senior care',y:'2026',idea:'Care homes with a brand that feels warm and trustworthy, never clinical.',tags:['Logo','Brand guidelines'],img:'../covers/halo.jpg'}];
-const N=W.length,$=id=>document.getElementById(id),wk=$('wk');wk.style.setProperty('--n',N+1);
+ {n:'FIRN',t:'Real estate',y:'2026',idea:'Desert residences in Marfa, sold as a feeling of distance, not as square metres.',tags:['Art direction','Website','Real estate'],img:'../covers/firn.jpg',slug:'firn'},
+ {n:'After Dark',t:'Sport & community',y:'2026',idea:'A night running club in Chicago, where the brand, the site and the members app feel like one product.',tags:['Brand identity','Website','App'],img:'../covers/afterdark.jpg',slug:'after-dark'},
+ {n:'Silentbits',t:'Industrial IoT & data',y:'2025',idea:'A studio that turns raw sensor data into decisions, finally explained by its own site.',tags:['Landing page','Brand visuals'],img:'../covers/silentbits.jpg',slug:'silentbits'},
+ {n:'Obscend',t:'Brand strategy studio',y:'2025',idea:'A strategy studio for brands drowning in noise: a site that speaks quietly and still gets heard.',tags:['Website','Art direction'],img:'../covers/obscend.jpg',slug:'obscend'},
+ {n:'MIRA Estate',t:'Real estate',y:'2025',idea:'A real estate site where choosing a home starts with the place, not the price list.',tags:['Website','UI/UX'],img:'../covers/mira.jpg',slug:'mira-estate'},
+ {n:'Nexari',t:'Crypto & fintech',y:'2026',idea:'Crypto without the stress: a calm story of what it is, why it is safe and how to start.',tags:['Landing page','Fintech'],img:'../covers/nexari.jpg',slug:'nexari'},
+ {n:'Nervō Patch',t:'Wellness tech',y:'2025',idea:'A wellness wearable sold quietly: the product in the centre, the price where you look for it.',tags:['Product landing','E-commerce'],img:'../covers/nervo.jpg',slug:'nervo-patch'},
+ {n:'Halo Senior Homes',t:'Senior care',y:'2026',idea:'Care homes with a brand that feels warm and trustworthy, never clinical.',tags:['Logo','Brand guidelines'],img:'../covers/halo.jpg',slug:'halo'}];
+const N=W.length,$=id=>document.getElementById(id),wk=$('wk');wk.style.setProperty('--n',N);const STEP=.62;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('ls').innerHTML=W.map((w,i)=>`<a href="#" data-i="${i}">${w.n}</a>`).join('');
+$('rail').insertAdjacentHTML('afterbegin',W.map((w,i)=>`<i style="top:${i/(N-1)*100}%"></i>`).join(''));
+{const ck=$('clock'),tk=()=>{try{ck.textContent='CET '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'})}catch(e){}};tk();setInterval(tk,20000)}
 
 /* ---------- scene: a long dark space with eight signal monoliths along a camera path */
 const cv=$('c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
@@ -87,56 +104,52 @@ const hashGL=`float h21(vec2 p){p=fract(p*vec2(443.897,441.423));p+=dot(p,p.yx+1
 const frontVS=`varying vec2 vUv;varying float vZ;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vZ=-mv.z;gl_Position=projectionMatrix*mv;}`;
 const frontFS=`uniform sampler2D map;uniform float focus,time,hov,seed;uniform vec2 mo;varying vec2 vUv;varying float vZ;
 ${hashGL}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 void main(){
  vec2 uv=vUv;
- // hover: a horizontal tear and a hint of chroma, the signal reacting to you
- float tear=step(.985,h21(vec2(floor(uv.y*70.),floor(time*12.))))*hov;uv.x+=tear*.02;
- float ca=.004*hov;
- vec3 c=vec3(texture2D(map,uv+vec2(ca,0)).r,texture2D(map,uv).g,texture2D(map,uv-vec2(ca,0)).b);
- float L=dot(c,vec3(.299,.587,.114));c=mix(c,vec3(1.,.93,.82)*L,.22);
- // the image is built from grains: far away it is mostly noise, in focus it is solid
- vec2 g=floor(gl_FragCoord.xy/1.5);float n=h21(g+seed+floor(time*24.)*.0)*.85+.15*h21(g*.37+seed);
- vec2 e=min(uv,1.-uv);float edge=1.-smoothstep(0.,.18,min(e.x,e.y/1.5));
- float need=n*.75+edge*.45;
- if(need>focus*1.18)discard;
- float grain=(h21(gl_FragCoord.xy+fract(time*7.)*91.)-.5)*.09;
- c=c*(.55+.45*focus)+grain;
- // thin warm rim when the case is in focus
- float rim=1.-smoothstep(0.,.006,min(e.x,e.y*1.5));c=mix(c,vec3(.91,.78,.59),rim*focus*.9);
+ vec3 c=texture2D(map,uv).rgb;
+ // dissolve in long horizontal smears (the look of the portrait video), starting from the edges
+ float n=vn(vec2(uv.x*3.+seed,uv.y*140.))*.6+vn(vec2(uv.x*9.-seed,uv.y*38.))*.4;
+ vec2 e=min(uv,1.-uv);float edge=1.-smoothstep(0.,.22,min(e.x,e.y/1.5));
+ float need=n*.8+edge*.4;
+ float a=smoothstep(need-.06,need+.06,focus*1.22);
+ if(a<.01)discard;
+ c*=.6+.4*focus+hov*.06;
  float fog=exp(-max(vZ-3.4,0.)*.16);
- gl_FragColor=vec4(c*fog,1.);
+ gl_FragColor=vec4(c*fog,a);
  #include <colorspace_fragment>
 }`;
 const sideMat=new THREE.MeshBasicMaterial({color:0x0d0c0b});
 // particles that the monolith breaks into when it is out of focus
 const pVS=`attribute vec3 col;attribute vec4 rn;uniform float focus,time,dpr;varying vec3 vC;varying float vA;
 void main(){
- float off=pow(1.-focus,1.35);
- vec3 dir=normalize(vec3(rn.x-.5,rn.y-.5,(rn.z-.5)*1.6));
- vec3 p=position+dir*off*(.35+rn.w*1.9)+vec3(sin(time*.4+rn.w*30.),cos(time*.33+rn.x*30.),sin(time*.27+rn.y*30.))*(.01+off*.06);
+ float off=pow(1.-focus,1.15);
+ // grains leave mostly sideways, like the smear in the portrait video
+ vec3 dir=vec3((rn.x-.5)*3.2,(rn.y-.5)*.55,(rn.z-.5)*1.3);
+ vec3 p=position+dir*off*(.25+rn.w*1.2)+vec3(sin(time*.5+rn.w*30.)*.6,cos(time*.37+rn.x*30.)*.15,sin(time*.29+rn.y*30.)*.3)*off*.08;
  vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
- float z=-mv.z;gl_PointSize=dpr*(2.2+off*7.*rn.w)*(4./z);
- vA=(1.-focus*.92)*exp(-max(z-2.5,0.)*.12)*(.55+.45*rn.z);vC=col;}`;
-const pFS=`varying vec3 vC;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;if(r>1.)discard;float a=vA*exp(-r*2.4);gl_FragColor=vec4(vC*a,a);}`;
+ float z=-mv.z;gl_PointSize=dpr*(3.+off*5.)*(3.4/z);
+ vA=smoothstep(.0,.25,1.-focus)*(1.-off*.35)*exp(-max(z-3.,0.)*.1)*(.45+.55*rn.z);vC=col;}`;
+const pFS=`varying vec3 vC;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=d.x*d.x*1.4+d.y*d.y*22.;if(r>1.)discard;float a=vA*exp(-r*2.2);gl_FragColor=vec4(vC*a,a);}`;
 const loader=new THREE.TextureLoader();
 W.forEach((w,k)=>{
  const g=new THREE.Group();
  const side=k%2?1:-1;
  g.position.set(k===0?0:side*1.7,Math.sin(k*1.7)*.35,-k*6.2);
  g.rotation.y=-side*.18*(k?1:0);g.rotation.z=(k%3-1)*.02;
- const fm=new THREE.ShaderMaterial({uniforms:{map:{value:null},focus:{value:0},time:{value:0},hov:{value:0},seed:{value:k*17.3},mo:{value:new THREE.Vector2()}},vertexShader:frontVS,fragmentShader:frontFS});
+ const fm=new THREE.ShaderMaterial({uniforms:{map:{value:null},focus:{value:0},time:{value:0},hov:{value:0},seed:{value:k*17.3},mo:{value:new THREE.Vector2()}},vertexShader:frontVS,fragmentShader:frontFS,transparent:true});
  const box=new THREE.Mesh(new THREE.BoxGeometry(SW,SH,DEPTH),[sideMat,sideMat,sideMat,sideMat,fm,sideMat]);
  box.userData.k=k;g.add(box);
  // grains
- const PN=7000,pos=new Float32Array(PN*3),col=new Float32Array(PN*3),rn=new Float32Array(PN*4);
+ const PN=22000,pos=new Float32Array(PN*3),col=new Float32Array(PN*3),rn=new Float32Array(PN*4);
  for(let i=0;i<PN;i++){pos[i*3]=(Math.random()-.5)*SW;pos[i*3+1]=(Math.random()-.5)*SH;pos[i*3+2]=DEPTH/2+.002;col.set([.9,.83,.72],i*3);rn.set([Math.random(),Math.random(),Math.random(),Math.random()],i*4)}
  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('col',new THREE.BufferAttribute(col,3));pg.setAttribute('rn',new THREE.BufferAttribute(rn,4));
  const pm=new THREE.ShaderMaterial({uniforms:{focus:{value:0},time:{value:0},dpr:{value:1}},vertexShader:pVS,fragmentShader:pFS,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor});
  const pts=new THREE.Points(pg,pm);pts.frustumCulled=false;g.add(pts);
  loader.load(w.img,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;fm.uniforms.map.value=t;
   // colour each grain from the case image, so a distant case still reads as its own palette
-  const im=t.image,c2=document.createElement('canvas');c2.width=120;c2.height=80;const x=c2.getContext('2d');x.drawImage(im,0,0,120,80);const d=x.getImageData(0,0,120,80).data;
-  for(let i=0;i<PN;i++){const u=pos[i*3]/SW+.5,v=.5-pos[i*3+1]/SH,j=((v*79|0)*120+(u*119|0))*4;col[i*3]=Math.min(1,d[j]/255*1.1+.05);col[i*3+1]=Math.min(1,d[j+1]/255*1.05+.04);col[i*3+2]=Math.min(1,d[j+2]/255*.95+.02)}
+  const im=t.image,c2=document.createElement('canvas');c2.width=240;c2.height=160;const x=c2.getContext('2d');x.drawImage(im,0,0,240,160);const d=x.getImageData(0,0,240,160).data;
+  for(let i=0;i<PN;i++){const u=pos[i*3]/SW+.5,v=.5-pos[i*3+1]/SH,j=((v*159|0)*240+(u*239|0))*4;col[i*3]=Math.min(1,d[j]/255*1.1+.05);col[i*3+1]=Math.min(1,d[j+1]/255*1.05+.04);col[i*3+2]=Math.min(1,d[j+2]/255*.95+.02)}
   pg.attributes.col.needsUpdate=true});
  scene.add(g);
  const nrm=new THREE.Vector3(Math.sin(g.rotation.y),0,Math.cos(g.rotation.y));
@@ -152,10 +165,24 @@ W.forEach((w,k)=>{
    gl_PointSize=min(dpr*(1.2+coc*1.4+rn.w*1.5)*(3./max(z,.3)),dpr*16.);vA=(.10+rn.z*.22)/(1.+coc*coc*.4)*exp(-max(z-3.,0.)*.12)*(1.+sp*1.5);}`,
   fragmentShader:`varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;if(r>1.)discard;gl_FragColor=vec4(vec3(1.,.88,.7)*vA*exp(-r*2.),1.);}`});
  const p=new THREE.Points(g,m);p.frustumCulled=false;scene.add(p);var dust=m}
+const PCG=`uvec3 pc(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+float hp(vec2 p,float s){return float(pc(uvec3(uvec2(p),uint(s))).x)/4294967295.;}`;
+const nzM=new THREE.ShaderMaterial({uniforms:{amt:{value:0},time:{value:0},res:{value:new THREE.Vector2(1,1)}},transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,
+ vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`uniform float amt,time;uniform vec2 res;${hashGL}
+ ${PCG}
+ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+ void main(){vec2 uv=gl_FragCoord.xy/res;float t=floor(time*24.);
+  float g=hp(gl_FragCoord.xy,t+1.);g=g*g*g;
+  float smear=vn(vec2(uv.x*2.+t*.13,uv.y*90.+t*.7));smear=smoothstep(.55,1.,smear);
+  float band=smoothstep(.985,1.,hp(vec2(floor(uv.y*res.y/3.),0.),t));
+  float v=(g*.55+smear*.22*g+band*.12)*amt*(1.-.45*length(uv-.5));
+  gl_FragColor=vec4(vec3(1.,.9,.74)*v,1.);}`});
+const nzQ=new THREE.Mesh(new THREE.PlaneGeometry(2,2),nzM);nzQ.frustumCulled=false;nzQ.renderOrder=999;scene.add(nzQ);
 // camera path: a station in front of each case, swinging between them
 const pts=[],looks=[];
 slabs.forEach((s,k)=>{const P=s.g.position.clone().add(s.nrm.clone().multiplyScalar(3.35));pts.push(P);looks.push(s.g.position.clone())});
-const ptsFull=[];for(let k=0;k<N;k++){ptsFull.push(pts[k]);if(k<N-1){const m=pts[k].clone().lerp(pts[k+1],.5);m.x*=.25;m.y+=.3;m.z+=.6;ptsFull.push(m)}}
+const ptsFull=[];for(let k=0;k<N;k++){ptsFull.push(pts[k]);if(k<N-1){const m=pts[k].clone().lerp(pts[k+1],.5);m.x=pts[k+1].x*1.15;m.y+=.25;m.z+=.3;ptsFull.push(m)}}
 const curve=new THREE.CatmullRomCurve3(ptsFull,false,'centripetal');
 // state
 let dpr=1;function size(){dpr=Math.min(1.75,devicePixelRatio||1);R.setPixelRatio(dpr);R.setSize(cv.clientWidth,cv.clientHeight,false);cam.aspect=cv.clientWidth/cv.clientHeight;cam.updateProjectionMatrix()}
@@ -164,17 +191,15 @@ let mx=0,my=0,sx=0,sy=0,U=0,cur=-1,hovK=-1,cx=0,cy=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=-(e.clientY/innerHeight*2-1);cx=e.clientX;cy=e.clientY});
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
 function setText(i){const w=W[i];['t1','t2'].forEach(id=>$(id).classList.add('out'));
- setTimeout(()=>{$('pn').textContent=w.n;$('pi').textContent=w.idea;$('pt').innerHTML=w.tags.map(t=>`<span>${t}</span>`).join('');$('frn').textContent=w.t;$('fre').textContent=w.y;
-  $('cnt').textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');['t1','t2'].forEach(id=>$(id).classList.remove('out'))},260);
- [...$('ls').children].forEach((a,k)=>a.classList.toggle('on',k===i))}
-$('ls').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();scrollTo({top:wk.offsetTop+(+a.dataset.i)*innerHeight,behavior:'smooth'})});
+ setTimeout(()=>{$('pn').textContent=w.n;$('pi').textContent=w.idea;$('pt').innerHTML=w.tags.map(t=>`<span>${t}</span>`).join('');$('pg').href='/work/'+w.slug;['t1','t2'].forEach(id=>$(id).classList.remove('out'))},260);
+}
 const sm=x=>x*x*x*(x*(x*6-15)+10);
 const tmp=new THREE.Vector3(),look=new THREE.Vector3(),corner=new THREE.Vector3();
-const T0=performance.now();
+const T0=performance.now(),infoEl=document.querySelector('.info');
 R.setAnimationLoop(now=>{
  const time=(now-T0)/1000,r=wk.getBoundingClientRect();
- const P=Math.min(N-1,Math.max(0,-r.top/innerHeight)),i=Math.min(N-2,Math.floor(P)),f=P-i;
- const target=i+sm(Math.min(1,Math.max(0,(f-.2)/.6)));U+=(target-U)*(RM?1:.07);
+ const P=Math.min(N-1,Math.max(0,-r.top/(innerHeight*STEP))),i=Math.min(N-2,Math.floor(P)),f=P-i;
+ const target=i+sm(Math.min(1,Math.max(0,(f-.08)/.84)));U+=(target-U)*(RM?1:.06);
  const show=Math.round(U);if(show!==cur){cur=show;setText(cur)}
  sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
  // camera along the path; the curve has 2 points per case (station + swing)
@@ -185,12 +210,15 @@ R.setAnimationLoop(now=>{
  mv.set(mx,my);ray.setFromCamera(mv,cam);const hit=ray.intersectObjects(slabs.map(s=>s.box))[0];
  hovK=hit&&Math.abs(U-hit.object.userData.k)<.15?hit.object.userData.k:-1;
  $('cur').classList.toggle('on',hovK>=0);$('cur').style.left=cx+'px';$('cur').style.top=cy+'px';cv.style.cursor=hovK>=0?'none':'';
- slabs.forEach((s,k)=>{const du=U-k,fo=Math.max(0,1-Math.abs(du)*(du>0?2.3:1.5));s.fm.uniforms.focus.value=fo;s.pm.uniforms.focus.value=fo;
+ slabs.forEach((s,k)=>{const du=U-k,fo=Math.max(0,1-Math.abs(du)*(du>0?1.25:1.2));s.fm.uniforms.focus.value=fo;s.pm.uniforms.focus.value=fo;
   s.fm.uniforms.time.value=time;s.pm.uniforms.time.value=time;s.pm.uniforms.dpr.value=dpr;
   const hv=s.fm.uniforms.hov;hv.value+=((k===hovK?1:0)-hv.value)*.1;
   // the monolith turns a little toward the cursor when it is the one in front of you
-  s.box.rotation.y+=((k===cur?sx*.12:0)-s.box.rotation.y)*.06;s.box.rotation.x+=((k===cur?-sy*.08:0)-s.box.rotation.x)*.06;
+  s.box.scale.setScalar(1+hv.value*.025);s.box.rotation.y+=((k===cur?sx*.12:0)-s.box.rotation.y)*.06;s.box.rotation.x+=((k===cur?-sy*.08:0)-s.box.rotation.x)*.06;
   s.g.position.y+=Math.sin(time*.6+k)*.0004});
+ $('rdot').style.top=(U/(N-1)*100)+'%';
+ const trv=Math.min(1,Math.abs(U-Math.round(U))*3.2);infoEl.style.opacity=1-trv;infoEl.style.filter='blur('+(trv*8).toFixed(1)+'px)';infoEl.style.pointerEvents=trv>.5?'none':'auto';
+ nzM.uniforms.time.value=time;nzM.uniforms.amt.value=Math.pow(Math.sin(Math.min(1,Math.abs(U-Math.round(U))*2)*Math.PI/2),1.6)*.8;nzM.uniforms.res.value.set(cv.width,cv.height);
  dust.uniforms.time.value=time;dust.uniforms.dpr.value=dpr;dust.uniforms.sp.value=Math.abs(U-Math.round(U))*2;
  R.render(scene,cam);
  // tracking frame around the case in focus
@@ -199,7 +227,8 @@ R.setAnimationLoop(now=>{
   const X=(corner.x*.5+.5)*cv.clientWidth,Y=(-corner.y*.5+.5)*cv.clientHeight;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
  const fe=$('fr'),pad=14,fo=s.fm.uniforms.focus.value;fe.style.left=(x0-pad)+'px';fe.style.top=(y0-pad)+'px';fe.style.width=(x1-x0+pad*2)+'px';fe.style.height=(y1-y0+pad*2)+'px';fe.style.opacity=Math.max(0,(fo-.6)/.4);
 });
-cv.addEventListener('click',()=>{if(hovK>=0)location.hash='case-'+hovK});
+cv.addEventListener('click',()=>{if(hovK>=0)location.href='/work/'+W[hovK].slug});
+$('rdot').style.top='0%';
 </script>
 </body>
 </html>
