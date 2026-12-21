@@ -7,13 +7,19 @@
 <meta name="description" content="Art direction, design and live websites for tech products in AI, SaaS and fintech. From noise to signal.">
 <meta property="og:title" content="Anatolii Borovets, art director and designer">
 <meta property="og:description" content="Art direction, design and live websites for tech products in AI, SaaS and fintech.">
-<meta property="og:image" content="https://anatolii-borovets.vercel.app/poster.jpg">
+<meta property="og:image" content="https://anatolii-borovets.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://anatolii-borovets.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A full-screen portfolio hero for a designer, opened by a loading screen where a huge counter from 1 to 100, made of warm TV static, turns solid as the page loads: a looping particle portrait video on black, a thin top navigation with live clock, and a headline at bottom left. On load the screen starts as TV static that clears into the portrait while the navigation and headline decode letter by letter. An optional ambient soundtrack plays from a sound button, and below sits a pinned manifesto whose words fill with light as you scroll over a glowing particle sphere that grows and finally bursts; its particles settle into a single line that opens a numbered index of eight design cases, each expanding into a card with a cover, one-line idea, scope, niche, role and year. Also known as a landing page header, intro animation or site opener.">
 <meta name="claude:viewport-fit-sides" content="cover">
 
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
 <link rel="preload" href="fonts/ppneuemontreal-medium.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"PP Neue Montreal";src:url(fonts/ppneuemontreal-book.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -115,6 +121,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  transform:translateX(calc(100% + 20px));transition:transform .75s cubic-bezier(.7,0,.15,1)}
 .cx.on .cx-p{transform:none}
 .cx-veil{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.cx [hidden]{display:none!important}
 .cx-in{position:relative;height:100%;overflow:auto;padding:28px 30px 26px;overscroll-behavior:contain}
 .cx-top{display:flex;justify-content:space-between;align-items:center}
 .cx-st{font-size:13px;letter-spacing:0;color:rgba(255,255,255,.5)}.cx-st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e8c896;margin-right:8px;box-shadow:0 0 10px rgba(232,200,150,.8)}
@@ -437,7 +444,7 @@ if(window.__nogpu||new URLSearchParams(location.search).has('lowfx')){window.__l
    <canvas class="cx-strip" id="cxstrip" aria-hidden="true"></canvas>
    <form id="cxf" novalidate>
     <h2 id="cxh">Tell me what<br>you are building.</h2>
-    <p class="cx-sub">A few lines are enough. I reply within two working days.<br>Or write to <a href="mailto:hello@borovets.design" class="cx-mail">hello@borovets.design</a></p>
+    <p class="cx-sub">A few lines are enough. I reply within two working days.<br>Or write to <a href="mailto:tolirast@gmail.com" class="cx-mail">tolirast@gmail.com</a></p>
     <div class="cx-g2"><label class="cx-f"><span>Name</span><input id="cx-name" name="name" autocomplete="name" placeholder="Jane Doe" required></label>
      <label class="cx-f"><span>Email</span><input id="cx-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></label></div>
     <label class="cx-f"><span>Company</span><input id="cx-co" name="company" autocomplete="organization" placeholder="Company or project"></label>
@@ -451,9 +458,13 @@ if(window.__nogpu||new URLSearchParams(location.search).has('lowfx')){window.__l
    </form>
    <div class="cx-done" id="cxdone" hidden>
     <h2>Signal received.</h2>
-    <p class="cx-sub">Your mail app should now open with the brief ready to send. If it didn&rsquo;t, copy it and send it to <a href="mailto:hello@borovets.design" class="cx-mail">hello@borovets.design</a>.</p>
-    <textarea id="cxbrief" readonly rows="8"></textarea>
-    <div class="cx-send"><button type="button" class="cx-go" id="cxcopy">Copy brief</button><button type="button" class="cx-back" id="cxback">Edit</button></div>
+    <p class="cx-sub cx-okmsg">Your brief is with me. I reply within two working days, usually sooner.</p>
+    <div class="cx-fail" id="cxfail" hidden>
+     <p class="cx-sub">The brief could not be sent from here. Copy it and send it to <a href="mailto:tolirast@gmail.com" class="cx-mail">tolirast@gmail.com</a>.</p>
+     <textarea id="cxbrief" readonly rows="8"></textarea>
+     <div class="cx-send"><button type="button" class="cx-go" id="cxcopy">Copy brief</button><button type="button" class="cx-back" id="cxback">Edit</button></div>
+    </div>
+    <div class="cx-send cx-okbtn"><button type="button" class="cx-back" data-close>Close</button></div>
    </div>
   </div>
  </div>
@@ -461,7 +472,7 @@ if(window.__nogpu||new URLSearchParams(location.search).has('lowfx')){window.__l
 <footer class="ft" id="contact" aria-label="Contact">
  <canvas class="ft-gl" id="ftgl" aria-hidden="true"></canvas>
  <div class="ft-top">
-  <div class="ft-mail"><span class="ft-l">New business</span><a class="ft-em" id="ftem" href="mailto:hello@borovets.design">hello@borovets.design</a><button type="button" class="ft-copy" id="ftcopy">Copy email</button></div>
+  <div class="ft-mail"><span class="ft-l">New business</span><a class="ft-em" id="ftem" href="mailto:tolirast@gmail.com">tolirast@gmail.com</a><button type="button" class="ft-copy" id="ftcopy">Copy email</button></div>
   <nav class="ft-col ft-pages" aria-label="Pages"><span class="ft-l">Pages</span><a href="#hero">Home</a><a href="#studio">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <nav class="ft-col ft-sv" aria-label="Services"><span class="ft-l">Services</span><a href="#services">Websites</a><a href="#services">Brand identity</a><a href="#services">Product design</a><a href="#services">Art direction</a></nav>
   <nav class="ft-col ft-fo" aria-label="Follow"><span class="ft-l">Follow</span><a href="https://www.instagram.com/anatolii_borovets/" target="_blank" rel="noopener">Instagram <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M2.5 8.5 8.5 2.5M3.5 2.5h5v5" stroke="currentColor"/></svg></a><a href="https://www.behance.net/AnatoliiBorovets" target="_blank" rel="noopener">Behance <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M2.5 8.5 8.5 2.5M3.5 2.5h5v5" stroke="currentColor"/></svg></a><a href="https://dribbble.com/Renk0rr" target="_blank" rel="noopener">Dribbble <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M2.5 8.5 8.5 2.5M3.5 2.5h5v5" stroke="currentColor"/></svg></a><a href="#" data-todo>LinkedIn <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M2.5 8.5 8.5 2.5M3.5 2.5h5v5" stroke="currentColor"/></svg></a><a href="#" data-todo>Contra <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M2.5 8.5 8.5 2.5M3.5 2.5h5v5" stroke="currentColor"/></svg></a></nav>
@@ -1468,13 +1479,13 @@ cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(em
 /* Contact panel: every "Start a project" opens it. The panel assembles out of grain as it slides in. No server: Send composes the email. */
 {
 const cx=document.getElementById('cx'),p=document.getElementById('cxp'),f=document.getElementById('cxf'),done=document.getElementById('cxdone');
-const RMc=matchMedia('(prefers-reduced-motion: reduce)').matches,MAIL='hello@borovets.design';
+const RMc=matchMedia('(prefers-reduced-motion: reduce)').matches,MAIL='tolirast@gmail.com';
 let opener=null,vv=null;
 const veil=document.getElementById('cxveil');
 function runVeil(from,to,ms,cb){if(RMc||!window.NoiseVeil){veil.width=1;veil.height=1;cb&&cb();return}
  vv=vv||NoiseVeil(veil,{scale:3,blob:10});const b=p.getBoundingClientRect();vv.size(b.width,b.height);const t0=performance.now();
  const st=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,2.4);vv.draw(from+(to-from)*e);if(k<1)requestAnimationFrame(st);else cb&&cb()};requestAnimationFrame(st)}
-function open(src){opener=src||document.activeElement;cx.hidden=false;document.documentElement.style.overflow='hidden';window.__lenis&&window.__lenis.stop();runVeil(0,0,1);
+function open(src){opener=src||document.activeElement;cx.hidden=false;if(!done.hidden&&document.getElementById('cxfail').hidden){done.hidden=true;f.hidden=false}document.documentElement.style.overflow='hidden';window.__lenis&&window.__lenis.stop();runVeil(0,0,1);
  requestAnimationFrame(()=>{cx.classList.add('on');setTimeout(()=>runVeil(0,1,900,()=>{veil.style.visibility='hidden'}),250)});
  veil.style.visibility='visible';setTimeout(()=>document.getElementById('cx-name').focus({preventScroll:true}),700);strip()}
 function close(){veil.style.visibility='visible';runVeil(1,0,380,()=>{cx.classList.remove('on');setTimeout(()=>{cx.hidden=true;document.documentElement.style.overflow='';window.__lenis&&window.__lenis.start();opener&&opener.focus&&opener.focus({preventScroll:true})},650)})}
@@ -1499,8 +1510,15 @@ f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
  [['cx-name',v=>v],['cx-email',v=>/.+@.+\..+/.test(v)],['cx-about',v=>v.length>3]].forEach(([id,t])=>{const el=document.getElementById(id),good=t(el.value.trim());el.closest('.cx-f').classList.toggle('bad',!good);if(!good&&ok){ok=false;el.focus()}});
  if(!ok){document.getElementById('cxnote').textContent='Please add your name, email and a few lines about the project.';return}
  const b=brief();document.getElementById('cxbrief').value=b;
- const href=`mailto:${MAIL}?subject=${encodeURIComponent('New project: '+(val('cx-co')||val('cx-name')))}&body=${encodeURIComponent(b)}`;
- const a=document.createElement('a');a.href=href;a.click();f.hidden=true;done.hidden=false});
+ const go=f.querySelector('.cx-go'),lab=go.firstChild&&go.firstChild.nodeType===3?go.firstChild:null,was=lab?lab.textContent:'';
+ if(lab)lab.textContent='Sending';go.disabled=true;
+ const need=[...cx.querySelectorAll('#cx-need [aria-pressed=true]')].map(b=>b.textContent).join(', ')||'Not specified',bud=(cx.querySelector('#cx-budget [aria-pressed=true]')||{}).textContent||'Not specified';
+ const show=ok=>{f.hidden=true;done.hidden=false;done.querySelector('h2').textContent=ok?'Signal received.':'Almost there.';document.getElementById('cxfail').hidden=ok;done.querySelector('.cx-okmsg').hidden=!ok;done.querySelector('.cx-okbtn').hidden=!ok;go.disabled=false;if(lab)lab.textContent=was};
+ // the brief goes straight to the inbox through FormSubmit; if that fails, fall back to copy and send
+ fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+  body:JSON.stringify({_subject:'New project: '+(val('cx-co')||val('cx-name')),_template:'table',_captcha:'false',_replyto:val('cx-email'),
+   Name:val('cx-name'),Email:val('cx-email'),Company:val('cx-co')||'-',Needs:need,Budget:bud,'About the project':val('cx-about')})})
+  .then(r=>r.json()).then(j=>show(String(j.success)==='true')).catch(()=>show(false))});
 document.getElementById('cxcopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('cxbrief').value);e.target.textContent='Copied'}catch(_){document.getElementById('cxbrief').select();e.target.textContent='Selected, press Ctrl+C'}});
 document.getElementById('cxback').addEventListener('click',()=>{done.hidden=true;f.hidden=false});
 // the noise strip at the top of the panel: a band of grain that slowly resolves into a clean line

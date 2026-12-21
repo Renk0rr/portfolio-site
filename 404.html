@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page not found, Anatolii Borovets</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="preload" href="/fonts/ppneuemontreal-medium.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url(/fonts/ppneuemontreal-book.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url(/fonts/ppneuemontreal-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--f:"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#fff}
+body{font:400 18px/1.3 var(--f);letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+main{position:relative;z-index:1;height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+.box{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:38vh}
+p{margin:0;color:rgba(255,255,255,.62);font-size:clamp(16px,1.15vw,22px)}
+a{display:inline-flex;align-items:center;gap:10px;color:#000;background:#fff;text-decoration:none;font:400 clamp(15px,.95vw,18px)/1 var(--f);padding:15px 20px;border-radius:3px;transition:background .3s}
+a:hover{background:#e8c896}a:focus-visible{outline:1px solid #fff;outline-offset:4px}
+@media (max-aspect-ratio:1/1){.box{margin-top:30vh}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+ <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">404, page not found</h1>
+ <div class="box">
+  <p>Something happened. This page lost its signal.</p>
+  <a href="/">Back to home
+   <svg width="16" height="16" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6 17L17 6M17 6H8M17 6V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+ </div>
+</main>
+<script>
+/* 404: the number made of grain, the same signal as the preloader. It holds, then now and then loses the signal for a moment. */
+{
+const cv=document.getElementById('c'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FS=`#version 300 es
+precision highp float;out vec4 o;uniform sampler2D M;uniform vec2 res;uniform float q,amp,band,seed,ty0,ty1,tdx;
+uvec3 pc(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+float h(vec2 p,float s){return float(pc(uvec3(uvec2(p),uint(s))).x)/4294967295.;}
+void main(){vec2 c=floor(gl_FragCoord.xy);float y=res.y-1.-c.y;float sh=(y>=ty0&&y<ty1)?tdx:0.;
+ float m=texture(M,(vec2(mod(c.x-sh+res.x,res.x),c.y)+.5)/res).a;float R=h(c,7.),rn=h(c,seed+11.);
+ float g=(abs(y-band)<res.y*.05?1.45:1.)*amp*.8;vec3 col;
+ if(m>.43&&R<q)col=vec3(245.,238.,226.)/255.;else{float v=rn*g;if(m>.43)v=v*.5+(90.*q+40.)/255.;v=min(v,1.);col=v*vec3(1.,.93,.82);}
+ o=vec4(col,1.);}`;
+const gl=cv.getContext('webgl2',{antialias:false});
+if(!gl){cv.remove()}else{
+ const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const U=n=>gl.getUniformLocation(pr,n),tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+ const FF='"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif';let W=0,H=0;
+ function size(){const k=innerWidth>1200?2:1.5;W=Math.ceil(innerWidth/k);H=Math.ceil(innerHeight/k);cv.width=W;cv.height=H;
+  const m=document.createElement('canvas');m.width=W;m.height=H;const c=m.getContext('2d');c.font=`500 100px ${FF}`;const w=c.measureText('404').width;
+  const fs=Math.min(H*.46,100*W*.82/w);c.font=`500 ${fs}px ${FF}`;try{c.letterSpacing=(-fs*.05)+'px'}catch(e){}
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='alphabetic';c.fillText('404',W/2,H*.5+fs*.16);
+  gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m)}
+ size();addEventListener('resize',size);document.fonts&&document.fonts.load(`500 100px ${FF}`).then(size);
+ const T0=performance.now();let lost=0,nextLoss=T0+2600;
+ function frame(now){const t=now-T0;
+  // starts as static, locks in, then every few seconds drops out for a moment
+  let s=Math.min(1,t/1600);s=1-Math.pow(1-s,3);
+  if(now>nextLoss){lost=now;nextLoss=now+3200+Math.random()*3000}
+  const dl=lost?Math.max(0,1-(now-lost)/520):0;const k=s*(1-.75*dl);
+  const q=RM?1:.22+.78*k,amp=RM?.05:.85-.78*k;
+  const tear=Math.random()<(dl>0?.5:.06),ty0=tear?Math.random()*H|0:-1;
+  gl.viewport(0,0,W,H);gl.uniform1i(U('M'),0);gl.uniform2f(U('res'),W,H);gl.uniform1f(U('q'),q);gl.uniform1f(U('amp'),amp);
+  gl.uniform1f(U('band'),((t*.00045)%1.3-.15)*H);gl.uniform1f(U('seed'),(Math.random()*1e6)|0);
+  gl.uniform1f(U('ty0'),ty0);gl.uniform1f(U('ty1'),ty0+(3+Math.random()*34|0));gl.uniform1f(U('tdx'),(Math.random()-.5)*W*.06|0);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!RM)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)}
+}
+</script>
+</body>
+</html>
