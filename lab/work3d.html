@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:#000;color:#fff}
 body{font:400 16px/1.3 var(--f);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
-.wk{position:relative;height:calc((var(--n) - 1) * 62svh + 100svh)}
+.wk{position:relative;height:calc((var(--n) - 1) * 150svh + 100svh)}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hud{position:absolute;inset:0;pointer-events:none}
@@ -69,7 +69,7 @@ header a{color:#fff;text-decoration:none}header a:hover{color:#e8c896}
   <div class="hud">
    
    <div class="frame" id="fr"><i></i><i></i><i></i><i></i></div>
-   <div class="info"><div class="txt" id="t1"><small>Project</small><h2 id="pn"></h2><a class="go" href="#" id="pg">Open project <svg width="16" height="16" viewBox="0 0 23 23" fill="none"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></div>
+   <div class="info"><div class="txt" id="t1"><small>Project</small><h2 id="pn"></h2><a class="go" href="#" id="pg" target="_blank" rel="noopener">Open project <svg width="16" height="16" viewBox="0 0 23 23" fill="none"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></div>
     <div class="txt" id="t2"><small>Info</small><p id="pi"></p><div class="tags" id="pt"></div></div></div>
    <div class="rail" id="rail"><b id="rdot"></b></div>
   </div>
@@ -89,7 +89,7 @@ const W=[
  {n:'Nexari',t:'Crypto & fintech',y:'2026',idea:'Crypto without the stress: a calm story of what it is, why it is safe and how to start.',tags:['Landing page','Fintech'],img:'../covers/nexari.jpg',slug:'nexari'},
  {n:'Nervō Patch',t:'Wellness tech',y:'2025',idea:'A wellness wearable sold quietly: the product in the centre, the price where you look for it.',tags:['Product landing','E-commerce'],img:'../covers/nervo.jpg',slug:'nervo-patch'},
  {n:'Halo Senior Homes',t:'Senior care',y:'2026',idea:'Care homes with a brand that feels warm and trustworthy, never clinical.',tags:['Logo','Brand guidelines'],img:'../covers/halo.jpg',slug:'halo'}];
-const N=W.length,$=id=>document.getElementById(id),wk=$('wk');wk.style.setProperty('--n',N);const STEP=.62;
+const N=W.length,$=id=>document.getElementById(id),wk=$('wk');wk.style.setProperty('--n',N);const STEP=1.5,BE='https://www.behance.net/AnatoliiBorovets';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('rail').insertAdjacentHTML('afterbegin',W.map((w,i)=>`<i style="top:${i/(N-1)*100}%"></i>`).join(''));
 {const ck=$('clock'),tk=()=>{try{ck.textContent='CET '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'})}catch(e){}};tk();setInterval(tk,20000)}
@@ -191,7 +191,7 @@ let mx=0,my=0,sx=0,sy=0,U=0,cur=-1,hovK=-1,cx=0,cy=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=-(e.clientY/innerHeight*2-1);cx=e.clientX;cy=e.clientY});
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
 function setText(i){const w=W[i];['t1','t2'].forEach(id=>$(id).classList.add('out'));
- setTimeout(()=>{$('pn').textContent=w.n;$('pi').textContent=w.idea;$('pt').innerHTML=w.tags.map(t=>`<span>${t}</span>`).join('');$('pg').href='/work/'+w.slug;['t1','t2'].forEach(id=>$(id).classList.remove('out'))},260);
+ setTimeout(()=>{$('pn').textContent=w.n;$('pi').textContent=w.idea;$('pt').innerHTML=w.tags.map(t=>`<span>${t}</span>`).join('');$('pg').href=BE;['t1','t2'].forEach(id=>$(id).classList.remove('out'))},260);
 }
 const sm=x=>x*x*x*(x*(x*6-15)+10);
 const tmp=new THREE.Vector3(),look=new THREE.Vector3(),corner=new THREE.Vector3();
@@ -199,7 +199,7 @@ const T0=performance.now(),infoEl=document.querySelector('.info');
 R.setAnimationLoop(now=>{
  const time=(now-T0)/1000,r=wk.getBoundingClientRect();
  const P=Math.min(N-1,Math.max(0,-r.top/(innerHeight*STEP))),i=Math.min(N-2,Math.floor(P)),f=P-i;
- const target=i+sm(Math.min(1,Math.max(0,(f-.08)/.84)));U+=(target-U)*(RM?1:.06);
+ const target=i+sm(Math.min(1,Math.max(0,(f-.22)/.6)));U+=(target-U)*(RM?1:.06);
  const show=Math.round(U);if(show!==cur){cur=show;setText(cur)}
  sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
  // camera along the path; the curve has 2 points per case (station + swing)
@@ -218,7 +218,7 @@ R.setAnimationLoop(now=>{
   s.g.position.y+=Math.sin(time*.6+k)*.0004});
  $('rdot').style.top=(U/(N-1)*100)+'%';
  const trv=Math.min(1,Math.abs(U-Math.round(U))*3.2);infoEl.style.opacity=1-trv;infoEl.style.filter='blur('+(trv*8).toFixed(1)+'px)';infoEl.style.pointerEvents=trv>.5?'none':'auto';
- nzM.uniforms.time.value=time;nzM.uniforms.amt.value=Math.pow(Math.sin(Math.min(1,Math.abs(U-Math.round(U))*2)*Math.PI/2),1.6)*.8;nzM.uniforms.res.value.set(cv.width,cv.height);
+ nzM.uniforms.time.value=time;nzM.uniforms.amt.value=Math.pow(Math.sin(Math.min(1,Math.abs(U-Math.round(U))*2)*Math.PI/2),1.6)*.22;nzM.uniforms.res.value.set(cv.width,cv.height);
  dust.uniforms.time.value=time;dust.uniforms.dpr.value=dpr;dust.uniforms.sp.value=Math.abs(U-Math.round(U))*2;
  R.render(scene,cam);
  // tracking frame around the case in focus
@@ -227,7 +227,7 @@ R.setAnimationLoop(now=>{
   const X=(corner.x*.5+.5)*cv.clientWidth,Y=(-corner.y*.5+.5)*cv.clientHeight;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
  const fe=$('fr'),pad=14,fo=s.fm.uniforms.focus.value;fe.style.left=(x0-pad)+'px';fe.style.top=(y0-pad)+'px';fe.style.width=(x1-x0+pad*2)+'px';fe.style.height=(y1-y0+pad*2)+'px';fe.style.opacity=Math.max(0,(fo-.6)/.4);
 });
-cv.addEventListener('click',()=>{if(hovK>=0)location.href='/work/'+W[hovK].slug});
+cv.addEventListener('click',()=>{if(hovK>=0)window.open(BE,'_blank','noopener')});
 $('rdot').style.top='0%';
 </script>
 </body>
