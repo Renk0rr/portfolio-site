@@ -236,6 +236,9 @@ html.pl,html.pl body{overflow:hidden}
 </style>
 <div id="pl" aria-hidden="true"><canvas id="plc"></canvas></div>
 <script>
+// no real GPU (software WebGL, e.g. a blocklisted driver): go light from the start and keep WebGL scenes still
+try{const g=document.createElement('canvas').getContext('webgl');const e=g&&g.getExtension('WEBGL_debug_renderer_info');const r=e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';
+ if(!g||/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r))window.__nogpu=true;g&&g.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}
 /* Tiny full-screen shader helper: draws one fragment shader over a canvas. Returns null if WebGL2 is missing. */
 window.GLQuad=function(cv,fs){const gl=cv.getContext('webgl2',{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:false});if(!gl)return null;
  const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(x));return null}return x};
@@ -280,7 +283,7 @@ function mask(n){
  c.fillStyle='#fff';c.textBaseline='alphabetic';c.textAlign='left';c.fillText(String(n),gut,H-gut);
  if(G)G.tex(mc);shown=n}
 function size(){
- k=innerWidth>1200?2:1.5;W=Math.ceil(innerWidth/k);H=Math.ceil(innerHeight/k);cv.width=W;cv.height=H;
+ k=(innerWidth>1200?2:1.5)*(window.__nogpu?2:1);W=Math.ceil(innerWidth/k);H=Math.ceil(innerHeight/k);cv.width=W;cv.height=H;
  mc=document.createElement('canvas');mc.width=W;mc.height=H;mctx=mc.getContext('2d');
  mask(Math.max(1,shown))}
 const vid=()=>document.getElementById('vid');let got={f:0,w:0};
@@ -324,7 +327,7 @@ function tick(now){
  if(buf.length>=90){const m=buf.sort((a,b)=>a-b)[45];buf=[];slow=m>22?slow+1:Math.max(0,slow-1);
   if(slow>=2){window.__lowfx=true;root.classList.add('lowfx');dispatchEvent(new Event('resize'));return}}
  requestAnimationFrame(tick)}
-if(new URLSearchParams(location.search).has('lowfx')){window.__lowfx=true;root.classList.add('lowfx')}else requestAnimationFrame(tick);
+if(window.__nogpu||new URLSearchParams(location.search).has('lowfx')){window.__lowfx=true;root.classList.add('lowfx')}else requestAnimationFrame(tick);
 }
 </script>
 
@@ -710,7 +713,7 @@ function hud(M,k,dpr,now){const on=!RM&&S.vis&&S.P>.56&&S.ex<.3;hudEl.style.opac
   if(cw>D){bx.style.opacity=0;return}
   bx.style.opacity=1;bx.style.width=s.w+'px';bx.style.height=s.h+'px';
   bx.style.transform=`translate(${((nx*.5+.5)*W-s.w/2).toFixed(1)}px,${((1-(ny*.5+.5))*H-s.h/2).toFixed(1)}px)`;bx.firstChild.textContent=i<2?s.v:''})}
-function sizeSph(){const d=Math.min(1.5,devicePixelRatio||1)*(window.__lowfx?.7:1);sph.width=Math.round(sph.clientWidth*d);sph.height=Math.round(sph.clientHeight*d)}
+function sizeSph(){const d=Math.min(1.5,devicePixelRatio||1)*(window.__nogpu?.5:window.__lowfx?.7:1);sph.width=Math.round(sph.clientWidth*d);sph.height=Math.round(sph.clientHeight*d)}
 const D=5.9,T0=performance.now();
 function drawSph(now){
  raf3=0;drawMFP(now);if(!N||!S.vis)return;
@@ -772,7 +775,7 @@ void main(){vec2 c=floor(gl_FragCoord.xy);float y=res.y-1.-c.y;
  float al=h(c,seed+5003.)<.55+.45*a?a*235./255.:0.;
  o=vec4(v*vec3(1.,.93,.82)*al,al);}`;
 const HG=window.GLQuad&&GLQuad(cv,HFS),cx=HG?null:cv.getContext('2d');
-function size(){const s=.5;W=Math.max(2,Math.round(innerWidth*s));H=Math.max(2,Math.round(hero.clientHeight*s));cv.width=W;cv.height=H;if(cx)img=cx.createImageData(W,H);else img=1}
+function size(){const s=window.__nogpu?.25:.5;W=Math.max(2,Math.round(innerWidth*s));H=Math.max(2,Math.round(hero.clientHeight*s));cv.width=W;cv.height=H;if(cx)img=cx.createImageData(W,H);else img=1}
 function noise(t0){
  const DUR=2300;
  if(HG){const frame=t=>{const p=Math.min(1,(t-t0)/DUR);const bd=Math.random()<.35?((Math.random()*H)|0):-1;
@@ -1423,7 +1426,7 @@ void main(){vec2 u=uv;if(abs(u.y-tr.x)<tr.y)u.x+=tr.z;                 // occasi
    gl.uniform3f(PU('tr'),hr(slot)*.6+.25,(f<.07&&!RMf&&slot%2===0)?.01+hr(slot+.4)*.04:0,(hr(slot+.8)-.5)*.05);
    const pl=gl.getAttribLocation(pp,'a');gl.bindBuffer(gl.ARRAY_BUFFER,qb);gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
    ftHud(t)}
-  if(!RMf)raf=requestAnimationFrame(frame)}
+  if(!RMf&&!window.__nogpu)raf=requestAnimationFrame(frame)}
  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame)}),{rootMargin:'100px'}).observe(ft);
  ft.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width*2-1;tmy=1-(e.clientY-r.top)/r.height*2});
  ft.addEventListener('pointerleave',()=>{tmx=-9;tmy=-9});
