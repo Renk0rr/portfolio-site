@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "anatolii-borovets.vercel.app" }], "destination": "https://anatoliiborovets.com/:path*", "permanent": true }
+  ]
+}
