@@ -117,41 +117,49 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .cx-big{position:absolute;left:var(--gut);bottom:calc(var(--gut) + 8px);margin:0;max-width:52vw;font:400 clamp(44px,5vw,104px)/1 var(--f);letter-spacing:-.04em;color:rgba(255,255,255,.88);
  opacity:0;transform:translateY(24px);transition:opacity .7s .15s,transform 1s cubic-bezier(.2,.8,.15,1) .15s;pointer-events:none}
 .cx.on .cx-big{opacity:1;transform:none}
-.cx-p{position:absolute;top:10px;right:10px;bottom:10px;width:min(680px,calc(100vw - 20px));background:#0b0a09;border:1px solid rgba(255,255,255,.08);border-radius:4px;overflow:hidden;
+.cx-p{position:absolute;top:10px;right:10px;bottom:10px;width:min(680px,calc(100vw - 20px));background:#070707;border:1px solid var(--line);border-radius:5px;overflow:hidden;
  transform:translateX(calc(100% + 20px));transition:transform .75s cubic-bezier(.7,0,.15,1)}
 .cx.on .cx-p{transform:none}
 .cx-veil{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .cx [hidden]{display:none!important}
-.cx-in{position:relative;height:100%;overflow:auto;padding:28px 30px 26px;overscroll-behavior:contain}
+.cx-in{position:relative;height:100%;overflow:auto;padding:26px 30px 26px;overscroll-behavior:contain}
 .cx-top{display:flex;justify-content:space-between;align-items:center}
-.cx-st{font-size:13px;letter-spacing:0;color:rgba(255,255,255,.5)}.cx-st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e8c896;margin-right:8px;box-shadow:0 0 10px rgba(232,200,150,.8)}
-.cx-x{all:unset;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:3px;color:#fff}.cx-x:hover{border-color:rgba(255,255,255,.4)}
-.cx-strip{display:block;width:100%;height:54px;margin:22px 0 26px}
-.cx h2{margin:0 0 14px;font:400 clamp(40px,3.2vw,58px)/1 var(--f);letter-spacing:-.04em}
-.cx-sub{margin:0 0 26px;color:rgba(255,255,255,.55)}.cx-mail{color:#fff;text-decoration:none}.cx-mail:hover{text-decoration:underline}
-.cx-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cx-f{display:block;margin-bottom:8px;padding:12px 16px 14px;background:#141312;border:1px solid transparent;border-radius:3px;transition:border-color .25s}
-.cx-f:focus-within{border-color:rgba(255,255,255,.75)}
-.cx-f span{display:block;margin-bottom:6px;font-size:13px;letter-spacing:0;color:rgba(255,255,255,.45)}
+.cx-st{font-size:13px;letter-spacing:0;color:rgba(255,255,255,.45)}.cx-st b{font-weight:400;color:#fff;margin-right:14px}
+.cx-st i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e8c896;margin-right:8px;vertical-align:1px;box-shadow:0 0 10px rgba(232,200,150,.8)}
+.cx-x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:5px;color:#fff;transition:border-color .3s,background .3s}
+.cx-x:hover{border-color:#6b6a75;background:rgba(255,255,255,.04)}
+.cx-strip{display:block;width:100%;height:30px;margin:26px 0 34px}
+.cx h2{margin:0 0 16px;font:400 clamp(38px,3vw,56px)/1.02 var(--f);letter-spacing:-.04em}
+.cx-sub{margin:0 0 34px;color:rgba(255,255,255,.5);max-width:36em}.cx-mail{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.cx-mail:hover{border-color:#fff}
+.cx-g2{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.cx-f{display:block;margin-bottom:4px;padding:14px 0 12px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;transition:border-color .25s}
+.cx-f:focus-within{border-color:#e8c896}
+.cx-f span,.cx-ch legend{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;font-size:13px;letter-spacing:0;color:rgba(255,255,255,.45)}
+.cx-f em,.cx-ch em{font-style:normal;color:rgba(255,255,255,.28);font-variant-numeric:tabular-nums}
+.cx-f em::before,.cx-ch em::before{content:"("}.cx-f em::after,.cx-ch em::after{content:")"}
 .cx-f input,.cx-f textarea{all:unset;display:block;width:100%;font:400 clamp(17px,1.15vw,21px)/1.3 var(--f);letter-spacing:-.02em;color:#fff}
-.cx-f textarea{min-height:4.2em;resize:none;white-space:pre-wrap}
-.cx-f input::placeholder,.cx-f textarea::placeholder{color:rgba(255,255,255,.26)}
-.cx-f.bad{border-color:rgba(232,140,110,.8)}
-.cx-ch{border:0;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.cx-ch legend{padding:0;margin-bottom:12px;font-size:13px;letter-spacing:0;color:rgba(255,255,255,.45)}
-.cx-ch button{all:unset;cursor:pointer;padding:12px 16px;border:1px solid rgba(255,255,255,.14);border-radius:3px;color:rgba(255,255,255,.85);transition:background .25s,color .25s,border-color .25s}
-.cx-ch button:hover{border-color:rgba(255,255,255,.45)}
-.cx-ch button[aria-pressed=true]{background:#e8c896;border-color:#e8c896;color:#000}
+.cx-f textarea{min-height:3.9em;resize:none;white-space:pre-wrap}
+.cx-f input::placeholder,.cx-f textarea::placeholder{color:rgba(255,255,255,.22)}
+.cx-f.bad{border-color:rgba(232,140,110,.9)}
+.cx-ch{border:0;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cx-ch legend{padding:0;margin-bottom:12px}
+.cx-ch button{all:unset;cursor:pointer;height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:5px;color:rgba(255,255,255,.78);font-size:clamp(14px,.9vw,16px);transition:background .25s,color .25s,border-color .25s}
+.cx-ch button:hover{border-color:#6b6a75;color:#fff}
+.cx-ch button[aria-pressed=true]{background:rgba(232,200,150,.1);border-color:#e8c896;color:#e8c896}
+.cx-ch button::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18);margin-right:8px;transition:background .25s,box-shadow .25s}
+.cx-ch button[aria-pressed=true]::before{background:#e8c896;box-shadow:0 0 8px rgba(232,200,150,.9)}
 .cx-ch button:focus-visible,.cx-go:focus-visible,.cx-back:focus-visible{outline:1px solid #fff;outline-offset:3px}
-.cx-send{display:flex;gap:8px;margin-top:28px}
-.cx-go{all:unset;cursor:pointer;flex:1;padding:22px 24px;background:#fff;color:#000;border-radius:3px;font-size:clamp(17px,1.15vw,21px);transition:background .25s}.cx-go:hover{background:#e8c896}
-.cx-back{all:unset;cursor:pointer;padding:22px 24px;border:1px solid rgba(255,255,255,.14);border-radius:3px}
-.cx-meter{width:38%;padding:14px 16px;border:1px solid rgba(255,255,255,.1);border-radius:3px;font-size:13px;letter-spacing:0;color:rgba(255,255,255,.5);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.cx-meter span:first-child{display:flex;justify-content:space-between}.cx-meter b{font-weight:500;color:#fff}
-.cx-cells{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.cx-cells i{height:12px;background:rgba(255,255,255,.08);transition:background .3s}.cx-cells i.on{background:#e8c896}
-.cx-note{margin:14px 0 0;font-size:13px;letter-spacing:0;color:rgba(255,255,255,.35)}
-.cx-done textarea{all:unset;display:block;box-sizing:border-box;width:100%;padding:14px 16px;background:#141312;border-radius:3px;font:400 14px/1.45 var(--f);color:rgba(255,255,255,.8);white-space:pre-wrap}
-@media (max-width:820px){.cx-big{display:none}.cx-p{top:0;right:0;bottom:0;width:100vw;border-radius:0}.cx-g2{grid-template-columns:1fr}.cx-in{padding:22px 18px}.cx-meter{width:auto}}
+.cx-send{display:flex;gap:10px;margin-top:34px;align-items:stretch}
+.cx-go{all:unset;cursor:pointer;flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 20px;background:#fff;color:#000;border-radius:5px;font-size:clamp(17px,1.1vw,20px);transition:background .25s}
+.cx-go svg{flex:none;transition:transform .3s}.cx-go:hover{background:#e8c896}.cx-go:hover svg{transform:translate(2px,-2px)}.cx-go:disabled{opacity:.6;cursor:wait}
+.cx-back{all:unset;cursor:pointer;display:flex;align-items:center;height:56px;padding:0 20px;border:1px solid var(--line);border-radius:5px;transition:border-color .3s}.cx-back:hover{border-color:#6b6a75}
+.cx-meter{width:150px;padding:9px 14px 10px;border:1px solid var(--line);border-radius:5px;font-size:12px;letter-spacing:0;color:rgba(255,255,255,.45);display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.cx-meter span:first-child{display:flex;justify-content:space-between}.cx-meter b{font-weight:400;color:#fff;font-variant-numeric:tabular-nums}
+.cx-cells{display:flex;align-items:flex-end;gap:3px;height:18px}.cx-cells i{flex:1;background:rgba(255,255,255,.1);border-radius:1px;transition:background .3s}.cx-cells i.on{background:#e8c896}
+.cx-cells i:nth-child(1){height:4.25px}.cx-cells i:nth-child(2){height:5.5px}.cx-cells i:nth-child(3){height:6.75px}.cx-cells i:nth-child(4){height:8.0px}.cx-cells i:nth-child(5){height:9.25px}.cx-cells i:nth-child(6){height:10.5px}.cx-cells i:nth-child(7){height:11.75px}.cx-cells i:nth-child(8){height:13.0px}.cx-cells i:nth-child(9){height:14.25px}.cx-cells i:nth-child(10){height:15.5px}.cx-cells i:nth-child(11){height:16.75px}.cx-cells i:nth-child(12){height:18.0px}
+.cx-note{margin:14px 0 0;font-size:12px;letter-spacing:0;color:rgba(255,255,255,.32)}
+.cx-done textarea{all:unset;display:block;box-sizing:border-box;width:100%;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 14px/1.45 var(--f);color:rgba(255,255,255,.8);white-space:pre-wrap}
+@media (max-width:820px){.cx-big{display:none}.cx-p{top:0;right:0;bottom:0;width:100vw;border-radius:0;border:0}.cx-g2{grid-template-columns:1fr}.cx-in{padding:22px 18px}.cx-meter{width:112px}}
 @media (prefers-reduced-motion:reduce){.cx-p,.cx-bg,.cx-big{transition:none}}
 .grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:30;pointer-events:none;opacity:.07;will-change:transform;contain:strict;background-size:256px 256px;animation:grain .9s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-7%,4%)}33%{transform:translate(5%,-6%)}50%{transform:translate(-4%,-3%)}67%{transform:translate(6%,5%)}83%{transform:translate(-6%,7%)}100%{transform:translate(0,0)}}
@@ -440,20 +448,20 @@ if(window.__nogpu||new URLSearchParams(location.search).has('lowfx')){window.__l
  <div class="cx-p" id="cxp">
   <canvas class="cx-veil" id="cxveil" aria-hidden="true"></canvas>
   <div class="cx-in" data-lenis-prevent>
-   <div class="cx-top"><span class="cx-st"><i></i>Open for new projects, <span data-clock>CET 00:00 PM</span></span><button type="button" class="cx-x" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
+   <div class="cx-top"><span class="cx-st"><b>(Contact)</b><i></i>Open for new projects, <span data-clock>CET 00:00 PM</span></span><button type="button" class="cx-x" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
    <canvas class="cx-strip" id="cxstrip" aria-hidden="true"></canvas>
    <form id="cxf" novalidate>
-    <h2 id="cxh">Tell me what<br>you are building.</h2>
-    <p class="cx-sub">A few lines are enough. I reply within two working days.<br>Or write to <a href="mailto:tolirast@gmail.com" class="cx-mail">tolirast@gmail.com</a></p>
-    <div class="cx-g2"><label class="cx-f"><span>Name</span><input id="cx-name" name="name" autocomplete="name" placeholder="Jane Doe" required></label>
-     <label class="cx-f"><span>Email</span><input id="cx-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></label></div>
-    <label class="cx-f"><span>Company</span><input id="cx-co" name="company" autocomplete="organization" placeholder="Company or project"></label>
-    <label class="cx-f cx-ta"><span>About the project</span><textarea id="cx-about" name="about" rows="3" placeholder="What are you making, where is it today, and when do you need it?" required></textarea></label>
-    <fieldset class="cx-ch" id="cx-need"><legend>What do you need</legend>
+    <h2 id="cxh">Send me the noise.<br>I&rsquo;ll find the signal.</h2>
+    <p class="cx-sub">Rough ideas are fine, a few lines are enough. I&nbsp;reply within two working days.<br>Or write to <a href="mailto:tolirast@gmail.com" class="cx-mail">tolirast@gmail.com</a></p>
+    <div class="cx-g2"><label class="cx-f"><span><em>01</em>Name</span><input id="cx-name" name="name" autocomplete="name" placeholder="Jane Doe" required></label>
+     <label class="cx-f"><span><em>02</em>Email</span><input id="cx-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></label></div>
+    <label class="cx-f"><span><em>03</em>Company</span><input id="cx-co" name="company" autocomplete="organization" placeholder="Company or project"></label>
+    <label class="cx-f cx-ta"><span><em>04</em>About the project</span><textarea id="cx-about" name="about" rows="3" placeholder="What are you making, where is it today, and when do you need it?" required></textarea></label>
+    <fieldset class="cx-ch" id="cx-need"><legend><em>05</em>What do you need</legend>
      <button type="button" aria-pressed="false">Website</button><button type="button" aria-pressed="false">Website with development</button><button type="button" aria-pressed="false">Brand identity</button><button type="button" aria-pressed="false">Product design</button><button type="button" aria-pressed="false">Art direction</button></fieldset>
-    <fieldset class="cx-ch" id="cx-budget" data-single><legend>Budget</legend>
+    <fieldset class="cx-ch" id="cx-budget" data-single><legend><em>06</em>Budget</legend>
      <button type="button" aria-pressed="false">Under €1k</button><button type="button" aria-pressed="false">€1–2.5k</button><button type="button" aria-pressed="false">€2.5–5k</button><button type="button" aria-pressed="false">€5k+</button><button type="button" aria-pressed="false">Not sure yet</button></fieldset>
-    <div class="cx-send"><button type="submit" class="cx-go">Send inquiry</button><div class="cx-meter" aria-live="polite"><span>Brief <b id="cxpct">0%</b></span><span class="cx-cells" id="cxcells"></span></div></div>
+    <div class="cx-send"><button type="submit" class="cx-go">Send the brief<svg width="20" height="20" viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-meter" aria-live="polite"><span>Signal <b id="cxpct">0%</b></span><span class="cx-cells" id="cxcells"></span></div></div>
     <p class="cx-note" id="cxnote">Your details are used only to reply.</p>
    </form>
    <div class="cx-done" id="cxdone" hidden>
@@ -464,7 +472,7 @@ if(window.__nogpu||new URLSearchParams(location.search).has('lowfx')){window.__l
      <textarea id="cxbrief" readonly rows="8"></textarea>
      <div class="cx-send"><button type="button" class="cx-go" id="cxcopy">Copy brief</button><button type="button" class="cx-back" id="cxback">Edit</button></div>
     </div>
-    <div class="cx-send cx-okbtn"><button type="button" class="cx-back" data-close>Close</button></div>
+    <div class="cx-send cx-okbtn"><button type="button" class="cx-back" data-close>Back to the site</button></div>
    </div>
   </div>
  </div>
