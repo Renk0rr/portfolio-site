@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://anatolii-borovets.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A full-screen portfolio hero for a designer, opened by a loading screen where a huge counter from 1 to 100, made of warm TV static, turns solid as the page loads: a looping particle portrait video on black, a thin top navigation with live clock, and a headline at bottom left. On load the screen starts as TV static that clears into the portrait while the navigation and headline decode letter by letter. An optional ambient soundtrack plays from a sound button, and below sits a pinned manifesto whose words fill with light as you scroll over a glowing particle sphere that grows and finally bursts; its particles settle into a single line that opens a numbered index of seven design cases, each expanding into a card with a cover, one-line idea, scope, niche, role and year. Also known as a landing page header, intro animation or site opener.">
+<meta name="claude:search" content="A full-screen portfolio hero for a designer, opened by a loading screen where a huge counter from 1 to 100, made of warm TV static, turns solid as the page loads: a looping particle portrait video on black, a thin top navigation with live clock, and a headline at bottom left. On load the screen starts as TV static that clears into the portrait while the navigation and headline decode letter by letter. An optional ambient soundtrack plays from a sound button, and below sits a pinned manifesto whose words fill with light as you scroll over a glowing particle sphere that grows and finally bursts; its particles settle into a single line that opens a numbered index of eight design cases, each expanding into a card with a cover, one-line idea, scope, niche, role and year. Also known as a landing page header, intro animation or site opener.">
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <link rel="preload" href="fonts/ppneuemontreal-medium.woff2" as="font" type="font/woff2" crossorigin>
@@ -236,16 +236,40 @@ html.pl,html.pl body{overflow:hidden}
 </style>
 <div id="pl" aria-hidden="true"><canvas id="plc"></canvas></div>
 <script>
+/* Tiny full-screen shader helper: draws one fragment shader over a canvas. Returns null if WebGL2 is missing. */
+window.GLQuad=function(cv,fs){const gl=cv.getContext('webgl2',{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:false});if(!gl)return null;
+ const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(x));return null}return x};
+ const vs=sh(gl.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),f=sh(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;out vec4 o;\n'+fs);if(!vs||!f)return null;
+ const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'a'),U={},u=n=>U[n]??(U[n]=gl.getUniformLocation(pr,n));let tex=null;
+ return{gl,tex(src){if(!tex){tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+   gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)},
+  draw(un){gl.viewport(0,0,cv.width,cv.height);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+   if(tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(u('M'),0)}
+   for(const k in un){const v=un[k];if(typeof v==='number')gl.uniform1f(u(k),v);else if(v.length===2)gl.uniform2f(u(k),v[0],v[1]);else gl.uniform3f(u(k),v[0],v[1],v[2])}
+   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}};
 /* Preloader: a huge counter, 1 to 100, made of grain. Early numbers are mostly static; as the page loads the
    static thins out and the digits get solid, so the last number reads as a clean signal. Then it breaks back
    into static and hands over to the hero intro. */
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
 if(!RM){root.classList.add('pl');
-const el=document.getElementById('pl'),cv=document.getElementById('plc'),cx=cv.getContext('2d');
-let W=0,H=0,k=2,img=null,d32=null,M=null,R=null,raf=0,disp=0,real=0,phase=0,tEnd=0,exitAt=0,shown=-1,fontOk=0,mc=null,mctx=null;
+const el=document.getElementById('pl'),cv=document.getElementById('plc');
+const FS=`uniform sampler2D M;uniform vec2 res;uniform float q,amp,band,seed,ty0,ty1,tdx;
+uvec3 pc(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+float h(vec2 p,float s){return float(pc(uvec3(uvec2(p),uint(s))).x)/4294967295.;}
+void main(){vec2 c=floor(gl_FragCoord.xy);float y=res.y-1.-c.y;
+ float sh=(y>=ty0&&y<ty1)?tdx:0.;vec2 mc=vec2(mod(c.x-sh+res.x,res.x),c.y);float m=texture(M,(mc+.5)/res).a;
+ float R=h(c,7.),rn=h(c,seed+11.);
+ float g=(abs(y-band)<res.y*.05?1.45:1.)*amp*.8;
+ vec3 col;
+ if(m>.43&&R<q)col=vec3(245.,238.,226.)/255.;
+ else{float v=rn*g;if(m>.43)v=v*.5+(90.*q+40.)/255.;v=min(v,1.);col=v*vec3(1.,.93,.82);}
+ o=vec4(col,1.);}`;
+const G=window.GLQuad&&GLQuad(cv,FS);
+let W=0,H=0,k=2,raf=0,disp=0,real=0,phase=0,tEnd=0,exitAt=0,shown=-1,mc=null,mctx=null;
 const T0=performance.now(),MIN=2200,MAX=8000;
-const RND=new Uint8Array(1<<16);for(let i=0;i<RND.length;i++)RND[i]=Math.random()*256|0;
 const FF='"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif';
 function mask(n){
  const c=mctx;c.clearRect(0,0,W,H);
@@ -253,17 +277,12 @@ function mask(n){
  c.font=`500 100px ${FF}`;const w100=c.measureText('100').width;
  const fs=Math.min(H*.92,100*(W-gut*2)/w100);
  c.font=`500 ${fs}px ${FF}`;try{c.letterSpacing=(-fs*.05)+'px'}catch(e){}
- c.fillStyle='#fff';c.textBaseline='alphabetic';
- c.textAlign='left';c.fillText(String(n),gut,H-gut);
- const a=c.getImageData(0,0,W,H).data;for(let i=0,j=3;i<W*H;i++,j+=4)M[i]=a[j];shown=n}
+ c.fillStyle='#fff';c.textBaseline='alphabetic';c.textAlign='left';c.fillText(String(n),gut,H-gut);
+ if(G)G.tex(mc);shown=n}
 function size(){
  k=innerWidth>1200?2:1.5;W=Math.ceil(innerWidth/k);H=Math.ceil(innerHeight/k);cv.width=W;cv.height=H;
- img=cx.createImageData(W,H);d32=new Uint32Array(img.data.buffer);M=new Uint8Array(W*H);
- mc=document.createElement('canvas');mc.width=W;mc.height=H;mctx=mc.getContext('2d',{willReadFrequently:true});
- R=new Float32Array(W*H);for(let i=0;i<W*H;i++)R[i]=Math.random();
+ mc=document.createElement('canvas');mc.width=W;mc.height=H;mctx=mc.getContext('2d');
  mask(Math.max(1,shown))}
-const PAL=new Uint32Array(256);for(let v=0;v<256;v++){const r=v,g=v*.93|0,b=v*.82|0;PAL[v]=(255<<24)|(b<<16)|(g<<8)|r}
-const INK=(255<<24)|(226<<16)|(238<<8)|245;
 const vid=()=>document.getElementById('vid');let got={f:0,w:0};
 document.fonts&&document.fonts.load(`500 100px ${FF}`).then(()=>{got.f=1;if(W)mask(shown)}).catch(()=>got.f=1);
 addEventListener('load',()=>got.w=1);
@@ -276,21 +295,12 @@ function frame(now){
  const n=Math.max(1,Math.round(disp*100));if(n!==shown&&phase<2)mask(n);
  if(phase===1&&now-tEnd>480){phase=2;exitAt=now;window.__heroPlay&&window.__heroPlay();window.__lenis&&window.__lenis.start&&window.__lenis.start();
   setTimeout(()=>el.classList.add('out'),260);setTimeout(()=>{root.classList.remove('pl');cancelAnimationFrame(raf);el.remove()},900)}
- // q: how solid the digits are; amp: how loud the static is
  let q=.22+.78*Math.pow(disp,1.6),amp=.85-.8*Math.pow(disp,1.25);
  if(phase===2){const e=Math.min(1,(now-exitAt)/420);q*=1-e;amp=amp+(1-amp)*e}
- const band=((t*.00045)%1.3-.15)*H,tear=Math.random()<(phase===1?.18:.09);
- const ty0=tear?Math.random()*H|0:-1,ty1=ty0+(3+Math.random()*30|0),tdx=(Math.random()-.5)*W*.05|0;
- let o=(Math.random()*65536)|0;
- for(let y=0,i=0;y<H;y++){
-  const inB=Math.abs(y-band)<H*.05,g=(inB?1.45:1)*amp*.8,sh=(y>=ty0&&y<ty1)?tdx:0;
-  for(let x=0;x<W;x++,i++){
-   let xs=x-sh;if(xs<0)xs+=W;else if(xs>=W)xs-=W;const m=M[y*W+xs];
-   o=(o+1)&65535;
-   if(m>110&&R[i]<q){d32[i]=INK}
-   else{let v=RND[o]*g;if(m>110)v=v*.5+90*q+40;if(v>255)v=255;d32[i]=PAL[v|0]}}}
- cx.putImageData(img,0,0);
+ const tear=Math.random()<(phase===1?.18:.09),ty0=tear?Math.random()*H|0:-1,ty1=ty0+(3+Math.random()*30|0),tdx=(Math.random()-.5)*W*.05|0;
+ if(G)G.draw({res:[W,H],q,amp,band:((t*.00045)%1.3-.15)*H,seed:(Math.random()*1e6)|0,ty0,ty1,tdx});
  raf=requestAnimationFrame(frame)}
+if(!G){cv.style.background='#000'}
 size();addEventListener('resize',()=>{if(root.classList.contains('pl'))size()});
 raf=requestAnimationFrame(frame)}
 }
@@ -395,17 +405,19 @@ if(new URLSearchParams(location.search).has('lowfx')){window.__lowfx=true;root.c
 </section>
 <section class="wk" id="work" aria-label="Selected work">
  <div class="stage">
-  <div class="head" id="head"><span class="t" data-dec>Selected work</span><span data-dec>Index 2025–2026</span><span data-dec>(07)</span></div>
+  <div class="head" id="head"><span class="t" data-dec>Selected work</span><span data-dec>Index 2025–2026</span><span data-dec>(08)</span></div>
+  <h2 class="sr">Selected work</h2>
   <div class="rule" id="rule"></div>
  </div>
 </section>
 <div class="list" id="list"></div>
 <section class="sv" id="services" aria-label="Services" data-veil="in">
+ <h2 class="sr">Services</h2>
  <div class="sv-head"><span class="t">Services</span><span>What I do</span><span>(03)</span></div>
  <div class="sv-list" id="svlist"></div>
 </section>
 <section class="fq" id="faq" aria-label="Questions">
- <video class="fq-bg" id="fqv" muted loop playsinline preload="metadata" poster="faq-poster.jpg" aria-hidden="true"><source src="faq-loop.mp4" type="video/mp4"></video>
+ <video class="fq-bg" id="fqv" muted loop playsinline preload="none" poster="faq-poster.jpg" aria-hidden="true"><source src="faq-loop.mp4" type="video/mp4"></video>
  <div class="fq-shade" aria-hidden="true"></div>
  <canvas class="fq-nz" id="fqnz" aria-hidden="true"></canvas>
  <div class="fq-wins" id="fqwins"></div>
@@ -457,7 +469,7 @@ if(new URLSearchParams(location.search).has('lowfx')){window.__lowfx=true;root.c
  </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="lenis.min.js"></script>
 <script>
 /* Noise veil: the site's one transition. A picture or a block assembles out of warm grain and dissolves back into it.
    p=0 fully covered by noise, p=1 clear. A soft front of bright grains travels across the cells. */
@@ -466,7 +478,7 @@ window.NoiseVeil=function(cv,o){o=o||{};const S=o.scale||2,W0=o.w,H0=o.h;let W=1
   const sx=xf*xf*(3-2*xf),sy=yf*yf*(3-2*yf);return (h(xi,yi)*(1-sx)+h(xi+1,yi)*sx)*(1-sy)+(h(xi,yi+1)*(1-sx)+h(xi+1,yi+1)*sx)*sy};
  const bg=o.bg||[0,0,0],dir=o.dir||0;
  function size(w,h){W=Math.max(2,Math.round(w/S));H=Math.max(2,Math.round(h/S));if(cv.width===W&&cv.height===H&&thr)return;cv.width=W;cv.height=H;
-  img=ctx.createImageData(W,H);u32=new Uint32Array(img.data.buffer);thr=new Float32Array(W*H);const sc=o.blob||22/S;
+  img=ctx.createImageData(W,H);u32=new Uint32Array(img.data.buffer);const sc=o.blob||22/S,key=W+'x'+H+'|'+sc+'|'+dir,C=NoiseVeil.cache||(NoiseVeil.cache={});if(C[key]){thr=C[key];last=-1;return}thr=C[key]=new Float32Array(W*H);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){let t=.45*Math.random()+.55*vn(x/sc,y/sc);if(dir)t=t*.6+.4*(dir>0?y/H:1-y/H);thr[y*W+x]=t}
   const ix=new Uint32Array(thr.length).map((_,i)=>i).sort((a,b)=>thr[a]-thr[b]);ix.forEach((k,j)=>thr[k]=j/ix.length);last=-1}
  const col=(r,g,b,a)=>(a<<24)|(b<<16)|(g<<8)|r;
@@ -480,7 +492,7 @@ window.NoiseVeil=function(cv,o){o=o||{};const S=o.scale||2,W0=o.w,H0=o.h;let W=1
 </script>
 <script>
 {
-const hero=document.getElementById('hero'),hdr=document.getElementById('hdr'),cv=document.getElementById('noise'),cx=cv.getContext('2d'),vid=document.getElementById('vid');
+const hero=document.getElementById('hero'),hdr=document.getElementById('hdr'),cv=document.getElementById('noise'),vid=document.getElementById('vid');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // live clock (Prague / Milano share CET)
 const clock=document.getElementById('clock');
@@ -750,12 +762,26 @@ function decode(el,delay,dur){
 
 // noise -> signal
 let W=0,H=0,img=null,raf=0;
-function size(){const s=.5;W=Math.max(2,Math.round(innerWidth*s));H=Math.max(2,Math.round(hero.clientHeight*s));cv.width=W;cv.height=H;img=cx.createImageData(W,H)}
+const HFS=`uniform vec2 res;uniform float p,seed,b0,b1;
+uvec3 pc(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+float h(vec2 p,float s){return float(pc(uvec3(uvec2(p),uint(s))).x)/4294967295.;}
+void main(){vec2 c=floor(gl_FragCoord.xy);float y=res.y-1.-c.y;
+ float R=length(res*.5),dist=length(vec2((c.x-res.x*.5)*.75,y-res.y*.42))/R;
+ float clear=pow(p,1.15)*1.5,a=(1.-clamp((clear-dist)*2.2,0.,1.))*(1.-p*p);
+ float v=h(c,seed)*190./255.*((y>=b0&&y<b1)?1.35:1.);
+ float al=h(c,seed+5003.)<.55+.45*a?a*235./255.:0.;
+ o=vec4(v*vec3(1.,.93,.82)*al,al);}`;
+const HG=window.GLQuad&&GLQuad(cv,HFS),cx=HG?null:cv.getContext('2d');
+function size(){const s=.5;W=Math.max(2,Math.round(innerWidth*s));H=Math.max(2,Math.round(hero.clientHeight*s));cv.width=W;cv.height=H;if(cx)img=cx.createImageData(W,H);else img=1}
 function noise(t0){
  const DUR=2300;
+ if(HG){const frame=t=>{const p=Math.min(1,(t-t0)/DUR);const bd=Math.random()<.35?((Math.random()*H)|0):-1;
+   HG.draw({res:[W,H],p,seed:(Math.random()*1e6)|0,b0:bd,b1:bd+(Math.random()*H*.04|0)});
+   if(p<1)raf=requestAnimationFrame(frame);else HG.gl.clear(HG.gl.COLOR_BUFFER_BIT)};
+  raf=requestAnimationFrame(frame);return}
  const frame=t=>{const p=Math.min(1,(t-t0)/DUR);const d=img.data;
   const cxp=W/2,cyp=H*.42,R=Math.hypot(W/2,H/2);
-  const clear=Math.pow(p,1.15)*1.5; // signal front from the centre outwards
+  const clear=Math.pow(p,1.15)*1.5;
   const band=Math.random()<.35?((Math.random()*H)|0):-1,bh=(Math.random()*H*.04)|0;
   for(let y=0;y<H;y++){const inBand=band>=0&&y>=band&&y<band+bh;
    for(let x=0;x<W;x++){const i=(y*W+x)*4;
@@ -771,7 +797,7 @@ function noise(t0){
 function play(){
  cancelAnimationFrame(raf);hero.classList.remove('on');hdr.classList.remove('on');void hero.offsetWidth;
  if(RM){hero.classList.add('on');hdr.classList.add('on');return}
- size();cx.fillStyle='#000';cx.fillRect(0,0,W,H);
+ size();if(HG)HG.draw({res:[W,H],p:0,seed:1,b0:-1,b1:-1});else{cx.fillStyle='#000';cx.fillRect(0,0,W,H)}
  try{vid.currentTime=0;vid.play().catch(()=>{})}catch(e){}
  const t0=performance.now();noise(t0);
  requestAnimationFrame(()=>{hero.classList.add('on');hdr.classList.add('on')});
@@ -1266,6 +1292,7 @@ wins.forEach((w,i)=>{const q=w.querySelector('.q');w._h=false;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('has-open')){wins.forEach(x=>setOpen(x,false));box.classList.remove('has-open')}});
 let vis=false;
 new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){if(!RMq)vid.play().catch(()=>{})}else vid.pause()}),{threshold:.05}).observe(sec);
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){vid.preload='auto';if(vid.networkState===0){try{vid.load()}catch(e){}}o.disconnect()}},{rootMargin:'1600px 0px'}).observe(sec);
 // entrance
 const nzc=document.getElementById('fqnz'),nzx=nzc.getContext('2d');
 function staticIn(){const Wn=Math.max(2,Math.round(sec.clientWidth*.5)),Hn=Math.max(2,Math.round(sec.clientHeight*.5));nzc.width=Wn;nzc.height=Hn;
