@@ -39,7 +39,7 @@ header a{color:#fff;text-decoration:none}header a:hover{color:#e8c896}
 .info{position:absolute;left:var(--gut);bottom:var(--gut);display:grid;grid-template-columns:minmax(0,220px) minmax(0,360px);gap:0 40px;align-items:end;pointer-events:auto}
 .info small{display:block;font-size:13px;letter-spacing:0;color:rgba(255,255,255,.45);margin-bottom:10px}
 .info h2{margin:0 0 14px;font:400 clamp(28px,2.4vw,44px)/1 var(--f);letter-spacing:-.04em}
-.info p{margin:0 0 14px;color:rgba(255,255,255,.72);text-wrap:pretty}
+.info p{margin:0 0 14px;color:rgba(255,255,255,.72);max-width:26em;text-wrap:balance}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:12px;letter-spacing:0;padding:5px 9px;border:1px solid var(--line);border-radius:5px;color:rgba(255,255,255,.7)}
 .go{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:5px;color:#fff;text-decoration:none;font-size:15px;transition:border-color .3s,background .3s}
 .go:hover{border-color:#e8c896;background:rgba(232,200,150,.08)}
@@ -87,8 +87,7 @@ const W=[
  {n:'Obscend',t:'Brand strategy studio',y:'2025',idea:'A strategy studio for brands drowning in noise: a site that speaks quietly and still gets heard.',tags:['Website','Art direction'],img:'/covers/obscend.jpg',slug:'obscend'},
  {n:'MIRA Estate',t:'Real estate',y:'2025',idea:'A real estate site where choosing a home starts with the place, not the price list.',tags:['Website','UI/UX'],img:'/covers/mira.jpg',slug:'mira-estate'},
  {n:'Nexari',t:'Crypto & fintech',y:'2026',idea:'Crypto without the stress: a calm story of what it is, why it is safe and how to start.',tags:['Landing page','Fintech'],img:'/covers/nexari.jpg',slug:'nexari'},
- {n:'Nervō Patch',t:'Wellness tech',y:'2025',idea:'A wellness wearable sold quietly: the product in the centre, the price where you look for it.',tags:['Product landing','E-commerce'],img:'/covers/nervo.jpg',slug:'nervo-patch'},
- {n:'Halo Senior Homes',t:'Senior care',y:'2026',idea:'Care homes with a brand that feels warm and trustworthy, never clinical.',tags:['Logo','Brand guidelines'],img:'/covers/halo.jpg',slug:'halo'}];
+ {n:'Nervō Patch',t:'Wellness tech',y:'2025',idea:'A wellness wearable sold quietly: the product in the centre, the price where you look for it.',tags:['Product landing','E-commerce'],img:'/covers/nervo.jpg',slug:'nervo-patch'}];
 const N=W.length,$=id=>document.getElementById(id),wk=$('wk');wk.style.setProperty('--n',N);const STEP=1.5,BE='https://www.behance.net/AnatoliiBorovets',PAGES=['firn','after-dark','silentbits','obscend','mira-estate','nexari','nervo-patch'],href=w=>PAGES.includes(w.slug)?'/work/'+w.slug:BE;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('rail').insertAdjacentHTML('afterbegin',W.map((w,i)=>`<i style="top:${i/(N-1)*100}%"></i>`).join(''));

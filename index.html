@@ -213,7 +213,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .ci .covw{grid-column:4/8;position:relative;margin-top:clamp(4px,.5vw,10px)}
 .ci .cov{width:100%;height:auto;aspect-ratio:3/2;display:block;object-fit:cover;background:#111}
 .ci .veil{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.ci .idea{grid-column:4/9;margin:clamp(24px,2.083vw,40px) 0 0;font-size:clamp(20px,1.5625vw,30px);line-height:1.15;color:#fff}
+.ci .idea{grid-column:4/9;max-width:24em;text-wrap:balance;margin:clamp(24px,2.083vw,40px) 0 0;font-size:clamp(20px,1.5625vw,30px);line-height:1.15;color:#fff}
 .ci dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cg);margin:clamp(32px,2.917vw,56px) 0 0}
 .ci dl>div:nth-child(1){grid-column:4/8}.ci dl>div:nth-child(2){grid-column:8/10}.ci dl>div:nth-child(3){grid-column:10/12}.ci dl>div:nth-child(4){grid-column:12/13;text-align:right}
 .ci dt{color:var(--dim);font-size:15px;margin-bottom:8px}.ci dd{margin:0;font-size:clamp(15px,.9375vw,18px)}
@@ -420,7 +420,7 @@ if(window.__nogpu||new URLSearchParams(location.search).has('lowfx')){window.__l
 </section>
 <section class="wk" id="work" aria-label="Selected work">
  <div class="stage">
-  <div class="head" id="head"><span class="t" data-dec>Selected work</span><span data-dec>Index 2025–2026</span><span data-dec>(08)</span></div>
+  <div class="head" id="head"><span class="t" data-dec>Selected work</span><span data-dec>Index 2025–2026</span><span data-dec>(07)</span></div>
   <h2 class="sr">Selected work</h2>
   <div class="rule" id="rule"></div>
  </div>
@@ -842,8 +842,7 @@ const W=[
  {n:'Obscend',t:'Brand strategy studio',r:'Web designer, art direction',y:'2025',idea:'A strategy studio for brands drowning in noise: a site that speaks quietly and still gets heard.',scope:'Website, art direction',img:'covers/obscend.jpg'},
  {n:'MIRA Estate',t:'Real estate',r:'UI/UX designer',y:'2025',idea:'A real estate site where choosing a home starts with the place, not the price list.',scope:'Website, UI/UX',img:'covers/mira.jpg'},
  {n:'Nexari',t:'Crypto & fintech',r:'UI/UX designer',y:'2026',idea:'Crypto without the stress: a calm story of what it is, why it is safe and how to start.',scope:'Landing page',img:'covers/nexari.jpg'},
- {n:'Nervō Patch',t:'Wellness tech',r:'UI/UX designer',y:'2025',idea:'A wellness wearable sold quietly: the product in the centre, the price where you look for it.',scope:'Product landing page, e-commerce',img:'covers/nervo.jpg'},
- {n:'Halo Senior Homes',t:'Senior care',r:'Brand designer',y:'2026',idea:'Care homes with a brand that feels warm and trustworthy, never clinical.',scope:'Logo, brand guidelines',img:'covers/halo.jpg'}];
+ {n:'Nervō Patch',t:'Wellness tech',r:'UI/UX designer',y:'2025',idea:'A wellness wearable sold quietly: the product in the centre, the price where you look for it.',scope:'Product landing page, e-commerce',img:'covers/nervo.jpg'}];
 const list=document.getElementById('list');
 const PW=760,PH=506;const arts=[];
 list.innerHTML=W.map((w,i)=>`<div class="wrow" data-i="${i}"><button type="button" aria-expanded="false" aria-controls="c${i}">

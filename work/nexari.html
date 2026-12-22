@@ -38,8 +38,8 @@ header a{color:#fff;text-decoration:none}header a:hover{color:var(--gold)}
 .back{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px}
 .back svg{transition:transform .4s}.back:hover{color:var(--gold)}.back:hover svg{transform:translateX(-4px)}
 .id{margin-top:clamp(24px,3.4vh,48px)}
-.id h1{margin:10px 0 0;font:400 clamp(40px,4.1vw,82px)/.94 var(--f);letter-spacing:-.05em;text-wrap:balance}
-.id .lead{margin:clamp(14px,2vh,22px) 0 0;color:rgba(255,255,255,.62);max-width:30em;text-wrap:pretty}
+.id h1{margin:0;font:400 clamp(40px,4.1vw,82px)/.94 var(--f);letter-spacing:-.05em;text-wrap:balance}
+.id .lead{margin:clamp(14px,2vh,22px) 0 0;color:rgba(255,255,255,.62);max-width:26em;text-wrap:balance}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px var(--cg);margin-top:clamp(20px,3.2vh,40px)}
 .facts p{margin:4px 0 0}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.tags span{font-size:12px;letter-spacing:0;padding:4px 8px;border:1px solid var(--line);border-radius:5px;color:rgba(255,255,255,.75)}
@@ -50,7 +50,7 @@ header a{color:#fff;text-decoration:none}header a:hover{color:var(--gold)}
 .tabs button[aria-selected=true]{color:#fff}.tabs button[aria-selected=true]::after{transform:none}
 .tabs button:hover{color:#fff}
 .say{position:relative;margin-top:16px;min-height:7.2em}
-.say p{position:absolute;inset:0 0 auto;margin:0;font-size:clamp(16px,1.05vw,20px);line-height:1.34;text-wrap:pretty;opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity .55s,filter .55s,transform .55s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+.say p{position:absolute;inset:0 auto auto 0;max-width:24em;text-wrap:balance;margin:0;font-size:clamp(16px,1.05vw,20px);line-height:1.34;opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity .55s,filter .55s,transform .55s cubic-bezier(.2,.7,.1,1);pointer-events:none}
 .say p.on{opacity:1;filter:none;transform:none;pointer-events:auto}
 .foot{margin-top:clamp(20px,3vh,36px)}
 .pn{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(16px,2.4vh,28px);padding-top:14px;border-top:1px solid var(--line);font-size:14px}
@@ -101,7 +101,6 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
  <aside class="panel">
   <a class="back" href="/work" data-noise><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8l4.5-4.5M3 8l4.5 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>All work</a>
   <div class="id">
-   <span class="lab">(Case 06/07)</span>
    <h1>Nexari</h1>
    <p class="lead">Crypto without the stress: a calm story of what it is, why it is safe and how to start.</p>
   </div>
@@ -130,11 +129,6 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--gold)}
   <figure class="plate"><img src="/work/img/nexari/05.jpg" width="1364" height="1012" alt="Nexari website, section 5" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
   <figure class="plate"><img src="/work/img/nexari/06.jpg" width="1364" height="1012" alt="Nexari website, section 6" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
   <figure class="plate"><img src="/work/img/nexari/07.jpg" width="1364" height="1500" alt="Nexari website, section 7" loading="lazy" decoding="async"><canvas class="veil" aria-hidden="true"></canvas></figure>
-  <a class="next" href="/work/nervo-patch" data-noise>
-   <img src="/covers/nervo.jpg" alt="" loading="lazy">
-   <div class="in"><div><span class="lab">(Next case) Wellness tech</span><h2>Nervō Patch</h2></div>
-    <svg viewBox="0 0 23 23" fill="none" aria-hidden="true"><path d="M6.5 16.5 16.5 6.5M16.5 6.5H8.5M16.5 6.5V14.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  </a>
  </section>
 </main>
 
